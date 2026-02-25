@@ -127,21 +127,21 @@ export default function AdminSettingsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F4F6FA] flex flex-col items-center justify-center gap-4">
-        <Cpu className="w-10 h-10 text-orange-600 animate-spin" />
+      <div className="min-h-screen bg-[#FAF9F6] flex flex-col items-center justify-center gap-4">
+        <Cpu className="w-10 h-10 text-blue-600 animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Loading Settings...</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F6FA] p-4 md:p-8 lg:p-12 pt-20 md:pt-28 space-y-6 pb-20">
+    <div className="min-h-screen bg-[#FAF9F6] p-4 md:p-8 lg:p-12 pt-20 md:pt-28 space-y-6 pb-20">
 
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Bank <span className="text-orange-600">Settings</span>
+            SCB BANKIING <span className="text-blue-600">Settings</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">Configure bank-wide settings, limits, and operational preferences.</p>
         </div>
@@ -164,7 +164,7 @@ export default function AdminSettingsPage() {
           <Card className="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
             <CardHeader className="p-6 border-b border-slate-100 bg-slate-50/30">
               <div className="flex items-center gap-4">
-                <div className="h-10 w-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600">
+                <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
                   <Globe className="w-5 h-5 font-black" />
                 </div>
                 <div>
@@ -175,7 +175,7 @@ export default function AdminSettingsPage() {
             </CardHeader>
             <CardContent className="p-6 space-y-6">
               {/* Global Transfers Switch */}
-              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-orange-200 transition-all group shadow-inner">
+              <div className="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-blue-200 transition-all group shadow-inner">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="space-y-1">
                     <Label className="text-lg font-black text-slate-900 flex items-center gap-2 italic tracking-tight uppercase">
@@ -187,12 +187,12 @@ export default function AdminSettingsPage() {
                     <Switch
                       checked={globalEnabled}
                       onCheckedChange={setGlobalEnabled}
-                      className="data-[state=checked]:bg-orange-600"
+                      className="data-[state=checked]:bg-blue-600"
                     />
                     <Button
                       onClick={handleSaveGlobal}
                       disabled={saving}
-                      className="bg-slate-900 hover:bg-orange-600 text-white font-black px-6 rounded-xl h-11 text-[10px] uppercase tracking-widest transition-all"
+                      className="bg-slate-900 hover:bg-blue-600 text-white font-black px-6 rounded-xl h-11 text-[10px] uppercase tracking-widest transition-all"
                     >
                       {saving ? <RefreshCw className="w-4 h-4 animate-spin" /> : "Save Global"}
                     </Button>
@@ -229,13 +229,13 @@ export default function AdminSettingsPage() {
               {/* Bulk Actions */}
               <div className="pt-6 border-t border-slate-100">
                 <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-6 flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-orange-600" /> Bulk Permission Overrides
+                  <Zap className="w-4 h-4 text-blue-600" /> Bulk Permission Overrides
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   {[
-                    { label: "All Transfers", type: "all", color: "orange" },
+                    { label: "All Transfers", type: "all", color: "blue" },
                     { label: "Local Only", type: "local", color: "blue" },
-                    { label: "International", type: "international", color: "orange" },
+                    { label: "International", type: "international", color: "blue" },
                   ].map((btn, i) => (
                     <div key={i} className="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-4">
                       <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest text-center">{btn.label}</p>
@@ -245,7 +245,7 @@ export default function AdminSettingsPage() {
                           disabled={bulkBusy}
                           className={cn(
                             "w-full h-10 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all",
-                            btn.color === 'orange' ? "bg-orange-600 hover:bg-orange-700" : "bg-blue-600 hover:bg-blue-700"
+                            btn.color === 'blue' ? "bg-blue-600 hover:bg-blue-700" : "bg-blue-600 hover:bg-blue-700"
                           )}
                         >
                           Enable All
@@ -305,7 +305,7 @@ export default function AdminSettingsPage() {
                       }
                     }}
                     disabled={singleBusy}
-                    className="aspect-square h-11 rounded-xl bg-orange-600 hover:bg-orange-700 p-0"
+                    className="aspect-square h-11 rounded-xl bg-blue-600 hover:bg-blue-700 p-0"
                   >
                     {singleBusy ? <RefreshCw className="h-4 w-4 animate-spin" /> : <ChevronRight className="h-4 w-4" />}
                   </Button>

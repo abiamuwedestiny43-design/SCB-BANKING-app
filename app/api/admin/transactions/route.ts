@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
       txRegion: 'local',
       transferType: 'local', // required
       txStatus: 'success',
-      bankName: 'Danamon Bank',
+      bankName: 'SCB BANKING',
       bankAccount: user.bankNumber,
       accountNumber: user.bankNumber, // required
       bankHolder: fullName,
@@ -92,9 +92,8 @@ export async function POST(request: NextRequest) {
       userId: user._id,
       model: 'bank:transfer',
       message: `Hi ${user.bankInfo.bio.firstname},
-This is to notify you that an amount of ${amount.toLocaleString()} ${useCurrency} has been ${
-        type === 'credit' ? 'credited to' : 'debited from'
-      } your account.
+This is to notify you that an amount of ${amount.toLocaleString()} ${useCurrency} has been ${type === 'credit' ? 'credited to' : 'debited from'
+        } your account.
 Acc: ${user.bankNumber.slice(0, 3)}***${user.bankNumber.slice(-3)}
 Desc: ${description || `Admin ${type}`}
 Time: ${new Date().toLocaleDateString()}

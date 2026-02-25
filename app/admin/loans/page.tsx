@@ -120,7 +120,7 @@ export default function AdminLoansPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'approved': return 'text-orange-600 bg-orange-50 border-orange-100'
+      case 'approved': return 'text-blue-600 bg-blue-50 border-blue-100'
       case 'pending': return 'text-yellow-600 bg-yellow-50 border-yellow-100'
       case 'rejected': return 'text-red-600 bg-red-50 border-red-100'
       case 'active': return 'text-emerald-600 bg-emerald-50 border-emerald-100'
@@ -132,7 +132,7 @@ export default function AdminLoansPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4F6FA] flex flex-col items-center justify-center gap-4">
-        <Cpu className="w-10 h-10 text-orange-600 animate-spin" />
+        <Cpu className="w-10 h-10 text-blue-600 animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Loading Loans...</p>
       </div>
     )
@@ -145,7 +145,7 @@ export default function AdminLoansPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Loans & <span className="text-orange-600">Credit</span>
+            Loans & <span className="text-blue-600">Credit</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">Review and manage all customer loan applications and active loans.</p>
         </div>
@@ -156,7 +156,7 @@ export default function AdminLoansPage() {
             <p className="text-sm font-black text-emerald-500 uppercase tracking-widest italic">Synchronized</p>
           </div>
           <div className="h-10 w-[1px] bg-white/5"></div>
-          <div className="h-12 w-12 rounded-xl bg-black border border-white/5 flex items-center justify-center text-orange-500 shadow-xl">
+          <div className="h-12 w-12 rounded-xl bg-black border border-white/5 flex items-center justify-center text-blue-500 shadow-xl">
             <Activity className="w-6 h-6 animate-pulse" />
           </div>
         </div>
@@ -164,28 +164,28 @@ export default function AdminLoansPage() {
 
       {/* Execution Logic / Filters */}
       <Card className="bg-slate-900/40 border-white/5 shadow-3xl rounded-[3.5rem] p-10 relative z-10 overflow-hidden glass-dark">
-        <div className="absolute top-0 right-0 h-40 w-40 bg-orange-600/5 rounded-full blur-3xl opacity-50"></div>
+        <div className="absolute top-0 right-0 h-40 w-40 bg-blue-600/5 rounded-full blur-3xl opacity-50"></div>
         <div className="flex flex-col md:flex-row gap-8 relative z-10">
           <div className="relative flex-1 group">
-            <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-slate-500 group-focus-within:text-orange-600 transition-colors" />
+            <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-slate-500 group-focus-within:text-blue-600 transition-colors" />
             <Input
               placeholder="Query by applicant identity, account hash, or protocol type..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-16 bg-black/60 border-white/5 rounded-[2rem] h-18 text-white focus:border-orange-600 focus:ring-orange-600/10 transition-all font-black placeholder:text-slate-800 text-lg shadow-inner uppercase tracking-tight"
+              className="pl-16 bg-black/60 border-white/5 rounded-[2rem] h-18 text-white focus:border-blue-600 focus:ring-blue-600/10 transition-all font-black placeholder:text-slate-800 text-lg shadow-inner uppercase tracking-tight"
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="h-18 w-full md:w-[280px] bg-black/60 border-white/5 rounded-[2rem] text-white font-black uppercase text-xs tracking-[0.4em] shadow-inner hover:border-orange-600 transition-all px-8">
+            <SelectTrigger className="h-18 w-full md:w-[280px] bg-black/60 border-white/5 rounded-[2rem] text-white font-black uppercase text-xs tracking-[0.4em] shadow-inner hover:border-blue-600 transition-all px-8">
               <div className="flex items-center gap-3">
-                <Layers className="w-5 h-5 text-orange-600" />
+                <Layers className="w-5 h-5 text-blue-600" />
                 <SelectValue placeholder="Protocol State" />
               </div>
             </SelectTrigger>
             <SelectContent className="bg-slate-900 border-white/5 rounded-3xl p-3 glass-dark">
               <SelectItem value="all" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 focus:bg-white focus:text-black">Global Registry</SelectItem>
               <SelectItem value="pending" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-yellow-500 focus:bg-yellow-500 focus:text-black">Review Required</SelectItem>
-              <SelectItem value="approved" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-orange-500 focus:bg-orange-500 focus:text-black">Authorized Nodes</SelectItem>
+              <SelectItem value="approved" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-blue-500 focus:bg-blue-500 focus:text-black">Authorized Nodes</SelectItem>
               <SelectItem value="active" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-emerald-500 focus:bg-emerald-500 focus:text-black">Active Sequences</SelectItem>
               <SelectItem value="rejected" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-red-500 focus:bg-red-500 focus:text-black">Denied protocols</SelectItem>
               <SelectItem value="completed" className="rounded-xl font-bold uppercase text-[10px] tracking-widest py-4 text-slate-500 focus:bg-slate-500 focus:text-black">Terminated Assets</SelectItem>
@@ -201,7 +201,7 @@ export default function AdminLoansPage() {
             <div>
               <CardTitle className="text-3xl md:text-5xl font-black text-white tracking-tighter uppercase leading-none italic">Asset Applications Grid</CardTitle>
               <CardDescription className="text-slate-500 font-bold uppercase text-[9px] tracking-[0.3em] mt-4 flex items-center gap-2">
-                <div className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse"></div>
+                <div className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse"></div>
                 {filteredLoans.length} Protocols Detected in Current Cycle
               </CardDescription>
             </div>
@@ -227,31 +227,31 @@ export default function AdminLoansPage() {
               </thead>
               <tbody className="divide-y divide-white/5">
                 {filteredLoans.map((loan) => (
-                  <tr key={loan._id} className="group hover:bg-orange-600/5 transition-all duration-500">
+                  <tr key={loan._id} className="group hover:bg-blue-600/5 transition-all duration-500">
                     <td className="px-12 py-10">
                       <div className="flex items-center gap-6">
-                        <div className="w-18 h-18 rounded-[2rem] bg-black border-2 border-white/5 flex items-center justify-center text-white font-black text-2xl overflow-hidden shadow-3xl group-hover:scale-110 group-hover:border-orange-600/50 transition-all duration-500 italic">
+                        <div className="w-18 h-18 rounded-[2rem] bg-black border-2 border-white/5 flex items-center justify-center text-white font-black text-2xl overflow-hidden shadow-3xl group-hover:scale-110 group-hover:border-blue-600/50 transition-all duration-500 italic">
                           {loan.userId.bankInfo.bio.firstname[0]}
                         </div>
                         <div className="space-y-2">
-                          <p className="text-xl font-black text-white uppercase tracking-tighter group-hover:text-orange-600 transition-colors italic">{loan.userId.bankInfo.bio.firstname} {loan.userId.bankInfo.bio.lastname}</p>
+                          <p className="text-xl font-black text-white uppercase tracking-tighter group-hover:text-blue-600 transition-colors italic">{loan.userId.bankInfo.bio.firstname} {loan.userId.bankInfo.bio.lastname}</p>
                           <p className="text-[10px] font-black text-slate-600 uppercase tracking-widest italic truncate max-w-[200px]">{loan.userId.email}</p>
                         </div>
                       </div>
                     </td>
                     <td className="px-12 py-10">
                       <div className="space-y-3">
-                        <p className="text-[9px] font-black text-orange-600 uppercase tracking-[0.3em] border border-orange-600/20 w-fit px-3 py-1.5 rounded-xl bg-orange-600/5 shadow-xl italic leading-none">{loan.loanType} Framework</p>
+                        <p className="text-[9px] font-black text-blue-600 uppercase tracking-[0.3em] border border-blue-600/20 w-fit px-3 py-1.5 rounded-xl bg-blue-600/5 shadow-xl italic leading-none">{loan.loanType} Framework</p>
                         <p className="text-[11px] text-slate-500 font-black uppercase tracking-tight line-clamp-1 italic max-w-[240px]">"{loan.purpose}"</p>
                       </div>
                     </td>
                     <td className="px-12 py-10">
                       <div className="text-3xl font-black text-white tracking-tighter group-hover:scale-110 origin-left transition-transform duration-500 italic">${loan.amount.toLocaleString()}</div>
-                      <div className="text-[9px] font-black text-slate-600 uppercase tracking-[0.3em] mt-2 italic">{loan.duration} MOS @ <span className="text-orange-600">{loan.interestRate}% APR</span></div>
+                      <div className="text-[9px] font-black text-slate-600 uppercase tracking-[0.3em] mt-2 italic">{loan.duration} MOS @ <span className="text-blue-600">{loan.interestRate}% APR</span></div>
                     </td>
                     <td className="px-12 py-10">
                       <Badge className={cn("px-5 py-2 rounded-xl border-none flex w-fit items-center gap-3 text-[9px] font-black uppercase tracking-[0.3em] shadow-3xl transform group-hover:scale-110 transition-all duration-500 italic",
-                        loan.status === 'approved' && "bg-orange-600/10 text-orange-500",
+                        loan.status === 'approved' && "bg-blue-600/10 text-blue-500",
                         loan.status === 'pending' && "bg-yellow-500/10 text-yellow-500",
                         loan.status === 'rejected' && "bg-red-500/10 text-red-500",
                         loan.status === 'active' && "bg-emerald-500/10 text-emerald-500",
@@ -268,7 +268,7 @@ export default function AdminLoansPage() {
                             <Button
                               size="sm"
                               onClick={() => updateLoanStatus(loan._id, 'approved')}
-                              className="h-14 px-8 rounded-2xl bg-orange-600 text-white font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-3xl border-none"
+                              className="h-14 px-8 rounded-2xl bg-blue-600 text-white font-black text-[10px] uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-3xl border-none"
                             >
                               Authorize
                             </Button>
@@ -282,7 +282,7 @@ export default function AdminLoansPage() {
                             </Button>
                           </>
                         )}
-                        <Button size="sm" variant="ghost" className="h-14 w-14 rounded-2xl bg-black border border-white/5 text-slate-600 hover:text-orange-600 hover:bg-white/5 hover:shadow-3xl transition-all duration-500 group/btn shadow-inner">
+                        <Button size="sm" variant="ghost" className="h-14 w-14 rounded-2xl bg-black border border-white/5 text-slate-600 hover:text-blue-600 hover:bg-white/5 hover:shadow-3xl transition-all duration-500 group/btn shadow-inner">
                           <Eye className="h-6 w-6 group-hover/btn:scale-125 transition-transform" />
                         </Button>
                       </div>
@@ -317,17 +317,17 @@ export default function AdminLoansPage() {
           <div className="space-y-10 pt-10">
             <div className="p-10 rounded-[3rem] bg-black border border-white/5 text-white shadow-3xl relative overflow-hidden group">
               <div className="absolute -right-8 -top-8 p-12 opacity-5 scale-150 rotate-12 group-hover:rotate-0 transition-transform duration-1000">
-                <ShieldCheck className="w-32 h-32 text-orange-600" />
+                <ShieldCheck className="w-32 h-32 text-blue-600" />
               </div>
               <div className="relative z-10 space-y-6">
                 <div>
-                  <p className="text-[10px] font-black text-orange-600 uppercase tracking-widest mb-2 leading-none">Target Entity</p>
+                  <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 leading-none">Target Entity</p>
                   <p className="text-2xl font-black uppercase tracking-tighter italic">
                     {selectedLoan?.userId.bankInfo.bio.firstname} {selectedLoan?.userId.bankInfo.bio.lastname}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-orange-600 uppercase tracking-widest mb-2 leading-none">Asset Value</p>
+                  <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-2 leading-none">Asset Value</p>
                   <p className="text-3xl font-black tracking-tighter italic font-mono">
                     ${selectedLoan?.amount.toLocaleString()} <span className="text-xs text-slate-600 not-italic">• {selectedLoan?.loanType} FRAMEWORK</span>
                   </p>
@@ -336,7 +336,7 @@ export default function AdminLoansPage() {
             </div>
             <div className="space-y-5">
               <label className="text-[11px] font-black text-slate-500 uppercase tracking-[0.4em] flex items-center gap-3 italic">
-                <Terminal className="w-4 h-4 text-orange-600" /> Rejection Justification *
+                <Terminal className="w-4 h-4 text-blue-600" /> Rejection Justification *
               </label>
               <Textarea
                 placeholder="Declare the protocol violation or reason for denial sequence..."

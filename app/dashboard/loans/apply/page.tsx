@@ -102,7 +102,7 @@ export default function ApplyForLoanPage() {
   }
 
   const fadeIn = { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.3 } }
-  const inputCls = "h-9 bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-orange-400 placeholder:text-slate-300 shadow-none"
+  const inputCls = "h-9 bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-blue-400 placeholder:text-slate-300 shadow-none"
 
   return (
     <div className="min-h-screen bg-[#F4F6FA] p-4 md:p-6 pt-16 lg:pt-6">
@@ -145,7 +145,7 @@ export default function ApplyForLoanPage() {
           <motion.div {...fadeIn} className="lg:col-span-2 space-y-5">
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
               <div className="flex items-center gap-2 p-4 border-b border-slate-50 bg-slate-50/50">
-                <Landmark className="h-4 w-4 text-orange-500" />
+                <Landmark className="h-4 w-4 text-blue-500" />
                 <h3 className="text-sm font-bold text-slate-900">Application Details</h3>
               </div>
 
@@ -247,7 +247,7 @@ export default function ApplyForLoanPage() {
                   <Label className="text-xs font-medium text-slate-600">Purpose of Loan</Label>
                   <Textarea
                     placeholder="Describe how you will use these funds..."
-                    className="min-h-[100px] bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-orange-400 placeholder:text-slate-300 resize-none shadow-none"
+                    className="min-h-[100px] bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-blue-400 placeholder:text-slate-300 resize-none shadow-none"
                     value={formData.purpose}
                     onChange={(e) => setFormData({ ...formData, purpose: e.target.value })}
                   />
@@ -266,7 +266,7 @@ export default function ApplyForLoanPage() {
               <Button
                 onClick={handleApply}
                 disabled={isSubmitting}
-                className="flex-[2] w-full h-10 bg-slate-900 hover:bg-orange-600 text-white font-bold rounded-lg text-xs transition-colors shadow-sm"
+                className="flex-[2] w-full h-10 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-lg text-xs transition-colors shadow-sm"
               >
                 {isSubmitting ? 'Processing Submission...' : 'Submit Loan Request'}
               </Button>
@@ -276,13 +276,13 @@ export default function ApplyForLoanPage() {
           {/* Calculator Sidebar */}
           <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="space-y-5">
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden sticky top-20">
-              <div className="p-4 border-b border-slate-50 bg-orange-50/30 flex items-center justify-between">
+              <div className="p-4 border-b border-slate-50 bg-blue-50/30 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Calculator className="h-4 w-4 text-orange-500" />
+                  <Calculator className="h-4 w-4 text-blue-500" />
                   <h3 className="text-sm font-bold text-slate-900">Loan Estimator</h3>
                 </div>
                 {loanDetails && (
-                  <Badge className="bg-orange-500 text-white border-none px-1.5 py-0.5 text-[10px] font-bold">
+                  <Badge className="bg-blue-500 text-white border-none px-1.5 py-0.5 text-[10px] font-bold">
                     {loanDetails.interestRate}% APR
                   </Badge>
                 )}
@@ -315,7 +315,7 @@ export default function ApplyForLoanPage() {
                       </div>
                       <div className="flex justify-between items-center text-xs pt-2 border-t border-slate-50">
                         <span className="text-slate-700 font-bold">Total Repayment</span>
-                        <span className="font-black text-orange-600">
+                        <span className="font-black text-blue-600">
                           {calculatedPayment ? `$${(calculatedPayment * parseInt(formData.duration)).toFixed(2)}` : '—'}
                         </span>
                       </div>
@@ -333,7 +333,7 @@ export default function ApplyForLoanPage() {
 
                 <div className="p-3 bg-slate-50 rounded-lg border border-slate-100 flex gap-3">
                   <ShieldCheck className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
-                  <p className="text-[10px] text-slate-500 leading-relaxed">All loan applications are subject to credit verification and Danamon Bank internal policy guidelines.</p>
+                  <p className="text-[10px] text-slate-500 leading-relaxed">All loan applications are subject to credit verification and SCB BANKING internal policy guidelines.</p>
                 </div>
               </div>
             </div>

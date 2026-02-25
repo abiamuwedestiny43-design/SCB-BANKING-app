@@ -83,7 +83,7 @@ export default function BeneficiariesPage() {
     }
   }
 
-  const inputCls = "h-9 bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-orange-400 placeholder:text-slate-300"
+  const inputCls = "h-9 bg-slate-50 border-slate-200 rounded-lg text-slate-900 text-xs focus:bg-white focus:border-blue-400 placeholder:text-slate-300"
 
   return (
     <div className="min-h-screen bg-[#F4F6FA] p-4 md:p-6 pt-16 lg:pt-6">
@@ -106,11 +106,11 @@ export default function BeneficiariesPage() {
           <motion.div {...fadeIn} className="lg:col-span-2">
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
               <div className="flex items-center gap-2.5 p-4 border-b border-slate-50">
-                <div className="h-7 w-7 bg-orange-50 rounded-lg flex items-center justify-center text-orange-500">
+                <div className="h-7 w-7 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500">
                   <Plus className="h-3.5 w-3.5" />
                 </div>
                 <div>
-                  <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Add <span className="text-orange-600">Beneficiary</span></h2>
+                  <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Add <span className="text-blue-600">Beneficiary</span></h2>
                   <p className="text-[10px] md:text-xs text-slate-400 font-black uppercase tracking-widest opacity-60">Save a new recipient</p>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function BeneficiariesPage() {
                 <div className="space-y-1.5">
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Transfer Type</Label>
                   <Select value={bankRegion} onValueChange={(v: any) => setBankRegion(v)}>
-                    <SelectTrigger className="h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all">
+                    <SelectTrigger className="h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -139,7 +139,7 @@ export default function BeneficiariesPage() {
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Bank Name</Label>
                   <div className="relative">
                     <Landmark className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300" />
-                    <Input placeholder="e.g. Chase Bank" value={bankName} onChange={(e) => setBankName(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all" />
+                    <Input placeholder="e.g. Chase Bank" value={bankName} onChange={(e) => setBankName(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all" />
                   </div>
                 </div>
 
@@ -147,7 +147,7 @@ export default function BeneficiariesPage() {
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Account Holder</Label>
                   <div className="relative">
                     <Fingerprint className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300" />
-                    <Input placeholder="Full legal name" value={bankHolder} onChange={(e) => setBankHolder(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all" />
+                    <Input placeholder="Full legal name" value={bankHolder} onChange={(e) => setBankHolder(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all" />
                   </div>
                 </div>
 
@@ -155,7 +155,7 @@ export default function BeneficiariesPage() {
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Account / IBAN Number</Label>
                   <div className="relative">
                     <ShieldCheck className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300" />
-                    <Input placeholder="Account number" value={bankAccount} onChange={(e) => setBankAccount(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all" />
+                    <Input placeholder="Account number" value={bankAccount} onChange={(e) => setBankAccount(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all" />
                   </div>
                 </div>
 
@@ -163,7 +163,7 @@ export default function BeneficiariesPage() {
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Branch Name</Label>
                   <div className="relative">
                     <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300" />
-                    <Input placeholder="Branch name (optional)" value={branchName} onChange={(e) => setBranchName(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all" />
+                    <Input placeholder="Branch name (optional)" value={branchName} onChange={(e) => setBranchName(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all" />
                   </div>
                 </div>
 
@@ -171,14 +171,14 @@ export default function BeneficiariesPage() {
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">{bankRegion === "international" ? "SWIFT / BIC Code" : "IFSC / Routing Code"}</Label>
                   <div className="relative">
                     <Globe className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-300" />
-                    <Input placeholder="Routing code" value={identifierCode} onChange={(e) => setIdentifierCode(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all" />
+                    <Input placeholder="Routing code" value={identifierCode} onChange={(e) => setIdentifierCode(e.target.value)} className="h-11 pl-9 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
                   <Label className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Account Type</Label>
                   <Select value={accountType} onValueChange={setAccountType}>
-                    <SelectTrigger className="h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-orange-400 transition-all">
+                    <SelectTrigger className="h-11 bg-slate-50 border-slate-200 rounded-xl text-slate-900 text-sm md:text-base font-bold focus:bg-white focus:border-blue-400 transition-all">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="rounded-xl">
@@ -200,7 +200,7 @@ export default function BeneficiariesPage() {
                   onClick={addBeneficiary}
                   disabled={saving}
                   size="sm"
-                  className="w-full bg-slate-900 hover:bg-orange-600 text-white rounded-xl font-black text-sm uppercase tracking-widest transition-all italic h-12 mt-1"
+                  className="w-full bg-slate-900 hover:bg-blue-600 text-white rounded-xl font-black text-sm uppercase tracking-widest transition-all italic h-12 mt-1"
                 >
                   {saving ? "Saving..." : "Add Beneficiary"}
                 </Button>
@@ -212,7 +212,7 @@ export default function BeneficiariesPage() {
           <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="lg:col-span-3">
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
               <div className="flex items-center justify-between px-4 py-3 border-b border-slate-50">
-                <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Saved <span className="text-orange-600">Beneficiaries</span></h2>
+                <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Saved <span className="text-blue-600">Beneficiaries</span></h2>
                 <span className="text-[10px] md:text-xs font-black text-slate-400 bg-slate-50 px-3 py-1 rounded-full border border-slate-100 uppercase italic">
                   {isLoading ? "Loading..." : `${beneficiaries.length} saved`}
                 </span>
@@ -247,7 +247,7 @@ export default function BeneficiariesPage() {
                             <p className="text-sm md:text-base font-black text-slate-900 uppercase tracking-tight italic truncate">{b.bankInfo.bankHolder}</p>
                             <span className={cn(
                               "text-[9px] md:text-[10px] font-black px-2 py-0.5 rounded flex-shrink-0 uppercase italic tracking-widest",
-                              b.bankRegion === 'local' ? 'bg-orange-50 text-orange-600' : 'bg-slate-900 text-white'
+                              b.bankRegion === 'local' ? 'bg-blue-50 text-blue-600' : 'bg-slate-900 text-white'
                             )}>
                               {b.bankRegion === 'local' ? 'Local' : 'Intl'}
                             </span>
@@ -255,11 +255,11 @@ export default function BeneficiariesPage() {
                           <div className="flex items-center gap-1.5 mt-0.5">
                             <p className="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-widest truncate">{b.bankInfo.bankName}</p>
                             <span className="text-slate-200">·</span>
-                            <p className="text-[10px] md:text-xs text-orange-600 font-black font-mono tracking-tight">{b.bankAccount}</p>
+                            <p className="text-[10px] md:text-xs text-blue-600 font-black font-mono tracking-tight">{b.bankAccount}</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 flex-shrink-0">
-                          <Button variant="ghost" size="icon" asChild className="h-8 w-8 rounded-lg text-slate-400 hover:text-orange-600 hover:bg-orange-50">
+                          <Button variant="ghost" size="icon" asChild className="h-8 w-8 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50">
                             <Link href={`/dashboard/transfer?accountNumber=${encodeURIComponent(b.bankAccount)}&bankName=${encodeURIComponent(b.bankInfo.bankName)}&accountHolder=${encodeURIComponent(b.bankInfo.bankHolder)}&branchName=${encodeURIComponent(b.bankInfo.branchName || "")}&accountType=${encodeURIComponent(b.bankInfo.accountType || "Savings")}&routingCode=${encodeURIComponent(b.bankInfo.identifierCode || "")}&country=${encodeURIComponent(b.bankInfo.bankCountry || "")}`}>
                               <ChevronRight className="h-4 w-4" />
                             </Link>

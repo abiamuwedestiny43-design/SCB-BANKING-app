@@ -43,7 +43,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
     <>
       {/* Mobile menu button */}
       <div className="lg:hidden fixed top-5 right-5 z-50">
-        <Button variant="outline" size="icon" className="h-11 w-11 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-md hover:border-orange-500 hover:text-orange-600 transition-all" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+        <Button variant="outline" size="icon" className="h-11 w-11 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-md hover:border-blue-500 hover:text-blue-600 transition-all" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
           {isMobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </Button>
       </div>
@@ -59,12 +59,12 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
           {/* Header/Logo */}
           <div className="p-6 pb-4 border-b border-slate-100">
             <Link href="/" className="flex items-center gap-3 group">
-              <div className="relative h-10 w-10 rounded-xl bg-orange-50 border border-orange-200 p-1.5 overflow-hidden">
+              <div className="relative h-10 w-10 rounded-xl bg-blue-50 border border-blue-200 p-1.5 overflow-hidden">
                 <Image src="/logo.svg" alt="Logo" fill className="object-contain p-1" />
               </div>
               <div className="flex flex-col">
                 <span className="text-lg font-black tracking-tighter text-slate-900 leading-none">
-                  FIRST<span className="text-orange-600 italic">STATE</span>
+                  FIRST<span className="text-blue-600 italic">STATE</span>
                 </span>
                 <span className="text-[9px] font-black tracking-[0.3em] text-slate-400 mt-0.5 uppercase">Admin Panel</span>
               </div>
@@ -75,7 +75,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
           <div className="px-4 py-4 border-b border-slate-100">
             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-3">
               <div className="relative flex-shrink-0">
-                <div className="w-10 h-10 bg-orange-100 border-2 border-orange-200 rounded-xl flex items-center justify-center text-orange-700 font-black text-base overflow-hidden">
+                <div className="w-10 h-10 bg-blue-100 border-2 border-blue-200 rounded-xl flex items-center justify-center text-blue-700 font-black text-base overflow-hidden">
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
@@ -88,7 +88,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
                 <p className="text-sm font-black text-slate-900 truncate">
                   {user.bankInfo.bio.firstname} {user.bankInfo.bio.lastname}
                 </p>
-                <p className="text-xs font-bold text-orange-600 uppercase tracking-widest">Admin</p>
+                <p className="text-xs font-bold text-blue-600 uppercase tracking-widest">Admin</p>
               </div>
             </div>
           </div>
@@ -115,19 +115,19 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
                   className={cn(
                     "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 group",
                     isActive
-                      ? "bg-orange-50 text-orange-700 border border-orange-200"
+                      ? "bg-blue-50 text-blue-700 border border-blue-200"
                       : "text-slate-500 hover:text-slate-900 hover:bg-slate-50",
                   )}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   <div className={cn(
                     "h-8 w-8 rounded-lg flex items-center justify-center transition-all duration-200 flex-shrink-0",
-                    isActive ? "bg-orange-600 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-900"
+                    isActive ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-900"
                   )}>
                     <Icon className="h-4 w-4" />
                   </div>
                   <span>{item.name}</span>
-                  {isActive && <div className="ml-auto h-1.5 w-1.5 rounded-full bg-orange-600" />}
+                  {isActive && <div className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-600" />}
                 </Link>
               )
             })}

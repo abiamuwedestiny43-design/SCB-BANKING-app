@@ -122,7 +122,7 @@ export default function TransactionsList({
       case "success":
         return <Badge className="bg-emerald-500/10 text-emerald-500 border-emerald-500/30 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 shadow-sm">SUCCESS</Badge>
       case "pending":
-        return <Badge className="bg-orange-500/10 text-orange-500 border-orange-500/30 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 shadow-sm">PENDING</Badge>
+        return <Badge className="bg-blue-500/10 text-blue-500 border-blue-500/30 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 shadow-sm">PENDING</Badge>
       case "failed":
         return <Badge className="bg-red-500/10 text-red-500 border-red-500/30 text-[9px] font-black uppercase tracking-widest px-2 py-0.5 shadow-sm">FAILED</Badge>
       case "cancelled":
@@ -141,13 +141,13 @@ export default function TransactionsList({
             <div className="lg:col-span-3 space-y-2">
               <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-2 italic">Client Identity</label>
               <Select value={filters.user || "all"} onValueChange={(value) => handleFilterChange("user", value)}>
-                <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-orange-500/20 capitalize font-black">
+                <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-blue-500/20 capitalize font-black">
                   <SelectValue placeholder="All Clients" />
                 </SelectTrigger>
                 <SelectContent className="bg-slate-950 border-white/10 text-white backdrop-blur-xl rounded-xl">
                   <SelectItem value="all" className="font-black uppercase tracking-widest text-[10px]">All Accounts</SelectItem>
                   {users.map(user => (
-                    <SelectItem key={user.id} value={user.id} className="focus:bg-orange-600 focus:text-white font-black uppercase tracking-widest text-[10px]">
+                    <SelectItem key={user.id} value={user.id} className="focus:bg-blue-600 focus:text-white font-black uppercase tracking-widest text-[10px]">
                       {user.name}
                     </SelectItem>
                   ))}
@@ -159,7 +159,7 @@ export default function TransactionsList({
           <div className="lg:col-span-2 space-y-2">
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-2 italic">Status</label>
             <Select value={filters.status} onValueChange={(value) => handleFilterChange("status", value)}>
-              <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-orange-500/20 capitalize font-black">
+              <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-blue-500/20 capitalize font-black">
                 <SelectValue placeholder="All Statuses" />
               </SelectTrigger>
               <SelectContent className="bg-slate-950 border-white/10 text-white backdrop-blur-xl rounded-xl">
@@ -174,7 +174,7 @@ export default function TransactionsList({
           <div className="lg:col-span-2 space-y-2">
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-2 italic">Protocol Type</label>
             <Select value={filters.type} onValueChange={(value) => handleFilterChange("type", value)}>
-              <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-orange-500/20 capitalize font-black">
+              <SelectTrigger className="bg-black/40 border-white/5 rounded-xl h-12 text-white focus:ring-blue-500/20 capitalize font-black">
                 <SelectValue placeholder="All Types" />
               </SelectTrigger>
               <SelectContent className="bg-slate-950 border-white/10 text-white backdrop-blur-xl rounded-xl">
@@ -189,15 +189,15 @@ export default function TransactionsList({
             <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 ml-2 italic">Search Records</label>
             <form onSubmit={handleSearch} className="flex gap-3">
               <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-orange-600/50" />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-blue-600/50" />
                 <Input
                   placeholder="Reference, name, or transaction details..."
                   value={filters.search}
                   onChange={(e) => setFilters(prev => ({ ...prev, search: e.target.value }))}
-                  className="pl-12 bg-black/40 border-white/5 rounded-xl h-12 text-white focus:border-orange-600 transition-all font-black placeholder:text-slate-800 shadow-inner"
+                  className="pl-12 bg-black/40 border-white/5 rounded-xl h-12 text-white focus:border-blue-600 transition-all font-black placeholder:text-slate-800 shadow-inner"
                 />
               </div>
-              <Button type="submit" className="h-12 px-8 rounded-xl bg-orange-600 text-white font-black hover:bg-orange-500 shadow-xl shadow-orange-600/20 uppercase tracking-widest text-[10px] border-none">
+              <Button type="submit" className="h-12 px-8 rounded-xl bg-blue-600 text-white font-black hover:bg-blue-500 shadow-xl shadow-blue-600/20 uppercase tracking-widest text-[10px] border-none">
                 Query
               </Button>
             </form>
@@ -213,7 +213,7 @@ export default function TransactionsList({
             <p className="text-slate-500 font-black uppercase tracking-[0.3em] text-[10px] italic">No sequence matches current filter parameters</p>
             <Button
               variant="link"
-              className="text-orange-600 font-black uppercase tracking-[0.2em] text-[10px] hover:text-orange-500 transition-colors"
+              className="text-blue-600 font-black uppercase tracking-[0.2em] text-[10px] hover:text-blue-500 transition-colors"
               onClick={() => {
                 const clearFilters = { status: "all", type: "all", search: "" }
                 if (isAdmin) (clearFilters as any).user = "all"
@@ -232,14 +232,14 @@ export default function TransactionsList({
                 href={isAdmin ? `/admin/transactions/${transaction._id}` : `/dashboard/receipt/${transaction.txRef}`}
                 className="group block"
               >
-                <div className="p-8 rounded-[3rem] bg-slate-900/40 border border-white/5 group-hover:border-orange-600/50 group-hover:shadow-3xl transition-all duration-500 relative overflow-hidden glass-dark">
-                  <div className="absolute top-0 right-0 w-32 h-32 bg-orange-600/5 group-hover:bg-orange-600/10 rounded-full blur-3xl -mr-16 -mt-16 transition-colors duration-500"></div>
+                <div className="p-8 rounded-[3rem] bg-slate-900/40 border border-white/5 group-hover:border-blue-600/50 group-hover:shadow-3xl transition-all duration-500 relative overflow-hidden glass-dark">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/5 group-hover:bg-blue-600/10 rounded-full blur-3xl -mr-16 -mt-16 transition-colors duration-500"></div>
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
                     <div className="flex items-center gap-8">
                       {/* Icon Cluster */}
                       <div className={`w-16 h-16 rounded-[1.5rem] flex items-center justify-center shrink-0 border transition-all duration-500 group-hover:scale-110 shadow-sm ${transaction.txType === "credit"
                         ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-500"
-                        : "bg-orange-600 text-white shadow-xl shadow-orange-600/20 border-orange-500"
+                        : "bg-blue-600 text-white shadow-xl shadow-blue-600/20 border-blue-500"
                         }`}>
                         {transaction.txType === "credit" ? (
                           <ArrowDownLeft className="h-7 w-7" />
@@ -251,7 +251,7 @@ export default function TransactionsList({
                       {/* Info Cluster */}
                       <div className="space-y-2">
                         <div className="flex items-center gap-4">
-                          <p className="font-black text-white uppercase tracking-tighter text-xl italic group-hover:text-orange-500 transition-colors">
+                          <p className="font-black text-white uppercase tracking-tighter text-xl italic group-hover:text-blue-500 transition-colors">
                             {transaction.txType === "credit" ? "Remittance Inflow" : "Logic Discharge"}
                           </p>
                           {getStatusBadge(transaction.status)}
@@ -269,7 +269,7 @@ export default function TransactionsList({
                           {transaction.chargesType && (
                             <>
                               <div className="h-1.5 w-1.5 rounded-full bg-slate-800" />
-                              <span className="text-orange-500 font-black uppercase tracking-[0.2em] text-[9px] italic border border-orange-500/20 px-2 py-0.5 rounded-md">
+                              <span className="text-blue-500 font-black uppercase tracking-[0.2em] text-[9px] italic border border-blue-500/20 px-2 py-0.5 rounded-md">
                                 {transaction.chargesType}
                               </span>
                             </>
@@ -277,7 +277,7 @@ export default function TransactionsList({
                           {isAdmin && transaction.userName && (
                             <>
                               <div className="h-1.5 w-1.5 rounded-full bg-slate-800" />
-                              <p className="text-orange-600 font-black uppercase tracking-widest text-[10px] items-center gap-2 flex">
+                              <p className="text-blue-600 font-black uppercase tracking-widest text-[10px] items-center gap-2 flex">
                                 <UserIcon className="w-3 h-3" /> {transaction.userName}
                               </p>
                             </>
@@ -300,7 +300,7 @@ export default function TransactionsList({
                   </div>
 
                   {/* Decorative background number/ID */}
-                  <div className="absolute right-[2%] bottom-[-10%] text-9xl font-black text-white/[0.02] pointer-events-none select-none italic group-hover:text-orange-600/[0.05] transition-colors duration-500">
+                  <div className="absolute right-[2%] bottom-[-10%] text-9xl font-black text-white/[0.02] pointer-events-none select-none italic group-hover:text-blue-600/[0.05] transition-colors duration-500">
                     {transaction.txRef.slice(-4)}
                   </div>
                 </div>

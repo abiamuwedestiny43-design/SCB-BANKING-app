@@ -142,14 +142,14 @@ export default function ApplyForCardPage() {
                 className={cn(
                   "block cursor-pointer transition-all duration-300 rounded-xl border p-5 relative overflow-hidden h-full",
                   selectedCard === `${card.type}-${card.vendor}`
-                    ? 'bg-orange-50/30 border-orange-400 shadow-sm'
+                    ? 'bg-blue-50/30 border-blue-400 shadow-sm'
                     : 'bg-white border-slate-100 hover:border-slate-200 shadow-sm'
                 )}
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className={cn(
                     "h-10 w-10 rounded-lg flex items-center justify-center transition-colors",
-                    selectedCard === `${card.type}-${card.vendor}` ? "bg-orange-500 text-white" : "bg-slate-50 text-slate-400"
+                    selectedCard === `${card.type}-${card.vendor}` ? "bg-blue-500 text-white" : "bg-slate-50 text-slate-400"
                   )}>
                     <CreditCard className="h-5 w-5" />
                   </div>
@@ -169,14 +169,14 @@ export default function ApplyForCardPage() {
                 <div className="space-y-2 pt-4 border-t border-slate-50">
                   {card.features.map((feature, fIdx) => (
                     <div key={fIdx} className="flex items-center gap-2">
-                      <div className="h-1 w-1 rounded-full bg-orange-400" />
+                      <div className="h-1 w-1 rounded-full bg-blue-400" />
                       <span className="text-[10px] text-slate-500 font-medium">{feature}</span>
                     </div>
                   ))}
                 </div>
 
                 {selectedCard === `${card.type}-${card.vendor}` && (
-                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute top-4 right-4 text-orange-500">
+                  <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute top-4 right-4 text-blue-500">
                     <CheckCircle className="h-5 w-5 fill-white" />
                   </motion.div>
                 )}
@@ -205,7 +205,7 @@ export default function ApplyForCardPage() {
             <Button
               onClick={handleApply}
               disabled={isSubmitting || !selectedCard}
-              className="flex-[2] sm:w-48 h-11 bg-slate-900 hover:bg-orange-600 text-white font-bold rounded-lg text-xs transition-colors shadow-sm"
+              className="flex-[2] sm:w-48 h-11 bg-slate-900 hover:bg-blue-600 text-white font-bold rounded-lg text-xs transition-colors shadow-sm"
             >
               {isSubmitting ? 'Processing...' : 'Submit Application'}
             </Button>

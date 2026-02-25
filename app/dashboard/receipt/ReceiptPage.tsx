@@ -167,7 +167,7 @@ export default function ReceiptPage({ transfer }: ReceiptPageProps) {
       doc.text("Sender & Bank Info", margin, y)
       y += 10
 
-      y = addRow("Bank Name", "Danamon Bank", y)
+      y = addRow("Bank Name", "SCB BANKING", y)
       y = addRow("Reference No", transfer.txRef, y)
       y = addRow("Transfer Type", transfer.txRegion || "International", y)
 
@@ -228,9 +228,9 @@ export default function ReceiptPage({ transfer }: ReceiptPageProps) {
       doc.setFontSize(8)
       doc.setTextColor(...colors.textLight)
       doc.setFont("helvetica", "normal")
-      doc.text("Danamon Bank", pageWidth / 2, footerY + 8, { align: "center" })
-      doc.text("This document is an official record of a financial transfer. Issued by Danamon Bank.", pageWidth / 2, footerY + 12, { align: "center" })
-      doc.text("Danamon Bank © 2026 | Secure • Authorized • Verified", pageWidth / 2, footerY + 16, { align: "center" })
+      doc.text("SCB BANKING", pageWidth / 2, footerY + 8, { align: "center" })
+      doc.text("This document is an official record of a financial transfer. Issued by SCB BANKING.", pageWidth / 2, footerY + 12, { align: "center" })
+      doc.text("SCB BANKING © 2026 | Secure • Authorized • Verified", pageWidth / 2, footerY + 16, { align: "center" })
 
       // Watermark
       doc.setTextColor(245, 245, 245)
@@ -329,7 +329,7 @@ export default function ReceiptPage({ transfer }: ReceiptPageProps) {
                 </div>
                 <div>
                   <h4 className="text-sm md:text-base font-black uppercase tracking-widest italic tracking-tight">Compliance <span className="text-emerald-400">Verified</span></h4>
-                  <p className="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-widest opacity-60 leading-relaxed mt-1">This receipt serves as an official verified record of your financial transfer. Issued by Danamon Bank.</p>
+                  <p className="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-widest opacity-60 leading-relaxed mt-1">This receipt serves as an official verified record of your financial transfer. Issued by SCB BANKING.</p>
                 </div>
               </div>
             </div>
@@ -339,14 +339,14 @@ export default function ReceiptPage({ transfer }: ReceiptPageProps) {
           <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="lg:col-span-4 space-y-4">
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-5 space-y-4">
               <div>
-                <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Receipt <span className="text-orange-600">Actions</span></h3>
+                <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Receipt <span className="text-blue-600">Actions</span></h3>
                 <p className="text-[10px] md:text-xs text-slate-400 font-black uppercase tracking-widest opacity-60">Manage this transaction record</p>
               </div>
 
               <div className="space-y-2">
                 <Button
                   onClick={handleDownload}
-                  className="w-full h-12 bg-slate-900 hover:bg-orange-600 text-white font-black rounded-xl text-sm uppercase tracking-widest transition-all italic"
+                  className="w-full h-12 bg-slate-900 hover:bg-blue-600 text-white font-black rounded-xl text-sm uppercase tracking-widest transition-all italic"
                 >
                   <Download className="h-4 w-4" />
                   Download PDF
@@ -376,10 +376,10 @@ export default function ReceiptPage({ transfer }: ReceiptPageProps) {
               </div>
             </div>
 
-            <div className="p-4 bg-orange-50 rounded-xl border border-orange-100">
+            <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
               <div className="flex gap-3">
-                <Info className="h-4 w-4 text-orange-500 shrink-0 mt-0.5" />
-                <p className="text-[11px] text-orange-800 leading-relaxed">
+                <Info className="h-4 w-4 text-blue-500 shrink-0 mt-0.5" />
+                <p className="text-[11px] text-blue-800 leading-relaxed">
                   Need to report a problem with this transaction? Please contact our <Link href="/dashboard/support/chat-apps" className="underline font-bold">support team</Link> with your reference ID.
                 </p>
               </div>

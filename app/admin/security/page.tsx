@@ -18,7 +18,7 @@ export default function SecurityPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                     <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-                        Bank <span className="text-orange-600">Security</span>
+                        Bank <span className="text-blue-600">Security</span>
                     </h1>
                     <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
                         Manage security settings, access controls, and fraud prevention.
@@ -34,7 +34,7 @@ export default function SecurityPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                 {[
                     { label: "Security Status", value: "All Clear", icon: ShieldAlert, accent: "text-emerald-600", border: "border-emerald-200", iconBg: "bg-emerald-50", desc: "No threats detected" },
-                    { label: "Policy Compliance", value: "94.8%", icon: Key, accent: "text-orange-600", border: "border-orange-200", iconBg: "bg-orange-50", desc: "Meets all security policies" },
+                    { label: "Policy Compliance", value: "94.8%", icon: Key, accent: "text-blue-600", border: "border-blue-200", iconBg: "bg-blue-50", desc: "Meets all security policies" },
                     { label: "Active Admin Sessions", value: "12", icon: UserCheck, accent: "text-blue-600", border: "border-blue-200", iconBg: "bg-blue-50", desc: "Currently logged in admins" },
                 ].map((stat, i) => (
                     <div key={i} className={`bg-white rounded-2xl p-6 shadow-sm border-2 flex flex-col gap-3 hover:shadow-md transition-shadow ${stat.border}`}>
@@ -68,7 +68,7 @@ export default function SecurityPage() {
                                 <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tighter italic">Activity Log</h3>
                                 <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">Recent account and admin activity</p>
                             </div>
-                            <Button variant="outline" className="rounded-xl border-slate-200 font-black text-xs uppercase tracking-widest hover:border-orange-500 hover:text-orange-600 h-10 px-4 transition-all gap-2">
+                            <Button variant="outline" className="rounded-xl border-slate-200 font-black text-xs uppercase tracking-widest hover:border-blue-500 hover:text-blue-600 h-10 px-4 transition-all gap-2">
                                 <Search className="w-4 h-4" /> Filter
                             </Button>
                         </div>
@@ -89,7 +89,7 @@ export default function SecurityPage() {
                                         { id: "EVT-8920", action: "Password Change", user: "user_492", status: "Success", time: "15 min ago", statusColor: "emerald" },
                                         { id: "EVT-8919", action: "Large Transfer", user: "user_gate_9", status: "Blocked", time: "1 hr ago", statusColor: "red" },
                                         { id: "EVT-8918", action: "API Key Generated", user: "dev_node", status: "Success", time: "3 hr ago", statusColor: "blue" },
-                                        { id: "EVT-8917", action: "Failed Login", user: "unknown", status: "Flagged", time: "5 hr ago", statusColor: "orange" },
+                                        { id: "EVT-8917", action: "Failed Login", user: "unknown", status: "Flagged", time: "5 hr ago", statusColor: "blue" },
                                     ].map((log) => (
                                         <TableRow key={log.id} className="hover:bg-slate-50 border-b border-slate-100 last:border-0 transition-colors">
                                             <TableCell className="px-6 py-4 font-mono text-xs font-black text-slate-500 uppercase">{log.id}</TableCell>
@@ -101,7 +101,7 @@ export default function SecurityPage() {
                                                     log.statusColor === 'emerald' && "bg-emerald-50 text-emerald-700 border border-emerald-200",
                                                     log.statusColor === 'red' && "bg-red-50 text-red-700 border border-red-200",
                                                     log.statusColor === 'blue' && "bg-blue-50 text-blue-700 border border-blue-200",
-                                                    log.statusColor === 'orange' && "bg-orange-50 text-orange-700 border border-orange-200",
+                                                    log.statusColor === 'blue' && "bg-blue-50 text-blue-700 border border-blue-200",
                                                 )}>
                                                     {log.status}
                                                 </Badge>
@@ -119,7 +119,7 @@ export default function SecurityPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                             <div className="flex items-center gap-3 mb-6">
-                                <div className="h-10 w-10 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
+                                <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-600">
                                     <ShieldCheck className="w-5 h-5" />
                                 </div>
                                 <h3 className="text-xl font-black text-slate-900 tracking-tighter italic">Security Policies</h3>
@@ -136,7 +136,7 @@ export default function SecurityPage() {
                                             <p className="font-black text-slate-900 text-sm uppercase tracking-tight">{policy.name}</p>
                                             <p className="text-xs text-slate-400 font-bold">{policy.desc}</p>
                                         </div>
-                                        <Switch defaultChecked={policy.active} className="data-[state=checked]:bg-orange-600" />
+                                        <Switch defaultChecked={policy.active} className="data-[state=checked]:bg-blue-600" />
                                     </div>
                                 ))}
                             </div>
@@ -174,7 +174,7 @@ export default function SecurityPage() {
                                                 <span className="text-emerald-600">{item.val}%</span>
                                             </div>
                                             <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                                                <Progress value={item.val} className="h-full bg-orange-600 rounded-full" />
+                                                <Progress value={item.val} className="h-full bg-blue-600 rounded-full" />
                                             </div>
                                         </div>
                                     ))}

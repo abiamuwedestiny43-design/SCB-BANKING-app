@@ -93,7 +93,7 @@ export default function IntegrationsPage() {
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
                     <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-                        Bank <span className="text-orange-600">Integrations</span>
+                        Bank <span className="text-blue-600">Integrations</span>
                     </h1>
                     <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
                         Connect external services and financial protocols
@@ -126,7 +126,7 @@ export default function IntegrationsPage() {
                                 checked={item.connected}
                                 onCheckedChange={() => toggleIntegration(item.id)}
                                 disabled={loading === item.id}
-                                className="data-[state=checked]:bg-orange-600"
+                                className="data-[state=checked]:bg-blue-600"
                             />
                         </CardHeader>
                         <CardContent className="p-6 space-y-6">
@@ -152,8 +152,8 @@ export default function IntegrationsPage() {
                                 className={cn(
                                     "w-full h-12 rounded-xl text-xs font-black uppercase tracking-widest transition-all gap-2",
                                     item.connected
-                                        ? "border-slate-200 text-slate-600 hover:text-orange-600 hover:border-orange-500"
-                                        : "bg-slate-900 text-white hover:bg-orange-600"
+                                        ? "border-slate-200 text-slate-600 hover:text-blue-600 hover:border-blue-500"
+                                        : "bg-slate-900 text-white hover:bg-blue-600"
                                 )}
                                 onClick={() => !item.connected && toggleIntegration(item.id)}
                                 disabled={loading === item.id}
@@ -171,8 +171,8 @@ export default function IntegrationsPage() {
                 ))}
 
                 {/* Add New Integration Placeholder */}
-                <div className="border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center p-8 text-center group cursor-pointer hover:border-orange-300 hover:bg-orange-50/30 transition-all">
-                    <div className="h-16 w-16 rounded-2xl bg-slate-50 border border-slate-100 text-slate-300 group-hover:text-orange-500 group-hover:scale-110 flex items-center justify-center transition-all duration-300">
+                <div className="border-2 border-dashed border-slate-200 rounded-2xl flex flex-col items-center justify-center p-8 text-center group cursor-pointer hover:border-blue-300 hover:bg-blue-50/30 transition-all">
+                    <div className="h-16 w-16 rounded-2xl bg-slate-50 border border-slate-100 text-slate-300 group-hover:text-blue-500 group-hover:scale-110 flex items-center justify-center transition-all duration-300">
                         <Cpu className="w-8 h-8" />
                     </div>
                     <div className="mt-6 space-y-2">

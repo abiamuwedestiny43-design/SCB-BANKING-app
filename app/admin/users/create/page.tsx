@@ -73,14 +73,14 @@ export default function CreateUserPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl border-slate-200 hover:border-orange-500 hover:text-orange-600 transition-all">
+          <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-all">
             <Link href="/admin/users">
               <ChevronLeft className="h-5 w-5" />
             </Link>
           </Button>
           <div className="space-y-0.5">
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-              Create <span className="text-orange-600">Account</span>
+              Create <span className="text-blue-600">Account</span>
             </h1>
             <p className="text-sm text-slate-400 font-bold uppercase tracking-widest opacity-60">Register a new customer and setup their initial profile</p>
           </div>
@@ -256,8 +256,8 @@ export default function CreateUserPage() {
               </div>
 
               <div className="pt-2">
-                <div className="p-4 rounded-xl bg-orange-50 border border-orange-100 flex items-start gap-4">
-                  <div className="h-10 w-10 min-w-[40px] rounded-lg bg-white border border-orange-100 flex items-center justify-center text-orange-600 shadow-sm">
+                <div className="p-4 rounded-xl bg-blue-50 border border-blue-100 flex items-start gap-4">
+                  <div className="h-10 w-10 min-w-[40px] rounded-lg bg-white border border-blue-100 flex items-center justify-center text-blue-600 shadow-sm">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <p className="text-xs font-bold text-slate-600 leading-relaxed italic mt-1">
@@ -332,7 +332,7 @@ export default function CreateUserPage() {
           <Button
             type="submit"
             disabled={isLoading}
-            className="h-11 px-12 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-black shadow-lg transition-all uppercase tracking-widest text-xs"
+            className="h-11 px-12 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-black shadow-lg transition-all uppercase tracking-widest text-xs"
           >
             {isLoading ? <RefreshCw className="h-4 w-4 animate-spin mr-2" /> : <UserPlus className="h-4 w-4 mr-2" />}
             Register Customer

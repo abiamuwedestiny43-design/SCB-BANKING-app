@@ -91,30 +91,30 @@ export default function DashboardClient({
     }
 
     return (
-        <div className="min-h-screen bg-[#F4F6FA] w-full relative">
+        <div className="min-h-screen bg-[#FAF9F6] w-full relative">
             {/* Top Header Bar */}
             <div className="sticky top-0 z-30 bg-white border-b border-slate-100 shadow-sm">
                 <div className="max-w-6xl mx-auto px-4 md:px-8 h-16 md:h-20 flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 md:h-10 md:w-10 rounded-xl bg-orange-600 flex items-center justify-center shadow-lg shadow-orange-600/20">
+                        <div className="h-8 w-8 md:h-10 md:w-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/20">
                             <Wallet className="h-4 w-4 md:h-5 md:w-5 text-white" />
                         </div>
-                        <span className="text-base md:text-xl font-black text-slate-900 tracking-tighter italic">Danamon <span className="text-orange-600">Bank</span></span>
+                        <span className="text-base md:text-xl font-black text-slate-900 tracking-tighter italic">SCB <span className="text-blue-600">BANKIING</span></span>
                     </div>
                     <div className="flex items-center gap-3">
                         <DropdownMenu onOpenChange={(open) => open && handleMarkAsRead()}>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" size="icon" className="h-10 w-10 md:h-12 md:w-12 rounded-xl relative text-slate-500 hover:text-orange-600 hover:bg-orange-50 transition-all">
+                                <Button variant="ghost" size="icon" className="h-10 w-10 md:h-12 md:w-12 rounded-xl relative text-slate-500 hover:text-blue-600 hover:bg-blue-50 transition-all">
                                     <Bell className="h-5 w-5" />
                                     {unreadCount > 0 && (
-                                        <span className="absolute top-2.5 right-2.5 h-2.5 w-2.5 bg-orange-500 rounded-full border-2 border-white" />
+                                        <span className="absolute top-2.5 right-2.5 h-2.5 w-2.5 bg-blue-500 rounded-full border-2 border-white" />
                                     )}
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="w-96 p-2 rounded-2xl shadow-2xl border border-slate-100 bg-white text-slate-900 overflow-hidden mt-2">
                                 <DropdownMenuLabel className="flex items-center justify-between px-4 py-3 border-b border-slate-100">
                                     <span className="font-bold text-sm text-slate-800 uppercase tracking-widest">Notifications</span>
-                                    {unreadCount > 0 && <span className="bg-orange-600 text-white text-[10px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider">{unreadCount} New</span>}
+                                    {unreadCount > 0 && <span className="bg-blue-600 text-white text-[10px] px-2.5 py-1 rounded-full font-black uppercase tracking-wider">{unreadCount} New</span>}
                                 </DropdownMenuLabel>
                                 <div className="max-h-80 overflow-y-auto mt-1 custom-scrollbar">
                                     {notifications.length === 0 ? (
@@ -125,7 +125,7 @@ export default function DashboardClient({
                                                 <Link href={n.redirect || "/dashboard/notifications"} className="px-4 py-4 flex items-start gap-4 rounded-xl transition-all hover:bg-slate-50 group mb-1 mx-1">
                                                     <div className={cn(
                                                         "h-10 w-10 rounded-xl flex items-center justify-center shrink-0 shadow-sm",
-                                                        n.message.toLowerCase().includes("debited") ? "bg-red-50 text-red-500 border border-red-100" : "bg-orange-50 text-orange-500 border border-orange-100"
+                                                        n.message.toLowerCase().includes("debited") ? "bg-red-50 text-red-500 border border-red-100" : "bg-blue-50 text-blue-500 border border-blue-100"
                                                     )}>
                                                         {n.viewed ? <CheckCircle2 className="h-4 w-4 opacity-50" /> : <Clock className="h-4 w-4" />}
                                                     </div>
@@ -142,7 +142,7 @@ export default function DashboardClient({
                                 </div>
                                 <DropdownMenuSeparator className="bg-slate-100 my-1" />
                                 <DropdownMenuItem asChild className="focus:bg-transparent p-0">
-                                    <Link href="/dashboard/notifications" className="w-full py-3 text-center text-xs font-black text-orange-600 hover:bg-orange-50 rounded-xl transition-colors block uppercase tracking-[0.2em] italic">
+                                    <Link href="/dashboard/notifications" className="w-full py-3 text-center text-xs font-black text-blue-600 hover:bg-blue-50 rounded-xl transition-colors block uppercase tracking-[0.2em] italic">
                                         View All Notifications
                                     </Link>
                                 </DropdownMenuItem>
@@ -185,13 +185,13 @@ export default function DashboardClient({
                     {/* Asset Card */}
                     <motion.div {...fadeIn} transition={{ delay: 0.05 }} className="lg:col-span-2">
                         <div className="rounded-[2.5rem] bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 md:p-10 text-white relative overflow-hidden shadow-2xl border border-white/5 group">
-                            <div className="absolute top-0 right-0 w-80 h-80 bg-orange-600/10 rounded-full blur-[120px] pointer-events-none group-hover:bg-orange-600/20 transition-all duration-1000" />
+                            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none group-hover:bg-blue-600/20 transition-all duration-1000" />
                             <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/5 rounded-full blur-[100px] pointer-events-none" />
 
                             <div className="relative z-10 space-y-8 md:space-y-12">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-4">
-                                        <div className="h-10 w-10 md:h-14 md:w-14 rounded-2xl bg-orange-600 flex items-center justify-center shadow-2xl shadow-orange-600/40">
+                                        <div className="h-10 w-10 md:h-14 md:w-14 rounded-2xl bg-blue-600 flex items-center justify-center shadow-2xl shadow-blue-600/40">
                                             <Wallet className="h-5 w-5 md:h-7 md:w-7 text-white" />
                                         </div>
                                         <div>
@@ -210,7 +210,7 @@ export default function DashboardClient({
                                         <p className="text-4xl md:text-7xl font-black tracking-tighter italic">
                                             {balanceVisible ? formatCurrency(balance, currency) : "••••••••"}
                                         </p>
-                                        <span className="text-lg md:text-xl font-black text-orange-500 opacity-80 uppercase italic">{currency}</span>
+                                        <span className="text-lg md:text-xl font-black text-blue-500 opacity-80 uppercase italic">{currency}</span>
                                     </div>
                                 </div>
 
@@ -232,15 +232,15 @@ export default function DashboardClient({
                     {/* Telemetry Column */}
                     <motion.div {...fadeIn} transition={{ delay: 0.1 }} className="grid grid-cols-2 lg:grid-cols-1 gap-4 md:gap-6">
                         <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 flex flex-col justify-between group overflow-hidden relative">
-                            <div className="absolute -right-4 -top-4 w-20 h-20 bg-orange-50 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
+                            <div className="absolute -right-4 -top-4 w-20 h-20 bg-blue-50 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                             <div className="relative z-10">
                                 <div className="flex items-center justify-between mb-4">
                                     <p className="text-[10px] md:text-xs font-black text-slate-400 uppercase tracking-widest">Credit Score</p>
-                                    <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-orange-500" />
+                                    <TrendingUp className="h-4 w-4 md:h-5 md:w-5 text-blue-500" />
                                 </div>
                                 <p className="text-3xl md:text-4xl font-black text-slate-900 tracking-tighter">98.4<span className="text-lg font-bold text-slate-300 ml-1">%</span></p>
                                 <div className="mt-4 h-2 bg-slate-100 rounded-full overflow-hidden">
-                                    <div className="h-full bg-orange-500 rounded-full shadow-[0_0_8px_rgba(249,115,22,0.4)]" style={{ width: "98.4%" }} />
+                                    <div className="h-full bg-blue-500 rounded-full shadow-[0_0_8px_rgba(249,115,22,0.4)]" style={{ width: "98.4%" }} />
                                 </div>
                             </div>
                         </div>
@@ -260,7 +260,7 @@ export default function DashboardClient({
 
                 {/* Settlement Portal (Action Buttons) */}
                 <motion.div {...fadeIn} transition={{ delay: 0.15 }} className="flex flex-wrap gap-3 md:gap-4 justify-center md:justify-start">
-                    <Button asChild size="lg" className="bg-slate-900 hover:bg-orange-600 text-white font-black rounded-2xl shadow-xl shadow-slate-900/10 border-none text-sm md:text-base px-8 h-12 md:h-16 gap-3 transition-all hover:-translate-y-1 uppercase tracking-widest italic group">
+                    <Button asChild size="lg" className="bg-slate-900 hover:bg-blue-600 text-white font-black rounded-2xl shadow-xl shadow-slate-900/10 border-none text-sm md:text-base px-8 h-12 md:h-16 gap-3 transition-all hover:-translate-y-1 uppercase tracking-widest italic group">
                         <Link href="/dashboard/transfer">
                             <ArrowUpRight className="h-5 w-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                             Transfer Money
@@ -290,12 +290,12 @@ export default function DashboardClient({
                         <div className="bg-white rounded-[2.5rem] shadow-sm border border-slate-100 overflow-hidden">
                             <div className="flex items-center justify-between px-8 py-6 border-b border-slate-50 bg-slate-50/30">
                                 <div className="flex items-center gap-3">
-                                    <div className="h-8 w-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-500 border border-orange-100 shadow-sm">
+                                    <div className="h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500 border border-blue-100 shadow-sm">
                                         <CreditCard className="h-4 w-4" />
                                     </div>
-                                    <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">My <span className="text-orange-500">Cards</span></h2>
+                                    <h2 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">My <span className="text-blue-500">Cards</span></h2>
                                 </div>
-                                <Button variant="ghost" asChild className="h-10 px-4 text-orange-600 font-black text-xs md:text-sm hover:bg-orange-50 rounded-xl uppercase tracking-widest transition-all">
+                                <Button variant="ghost" asChild className="h-10 px-4 text-blue-600 font-black text-xs md:text-sm hover:bg-blue-50 rounded-xl uppercase tracking-widest transition-all">
                                     <Link href="/dashboard/card" className="flex items-center gap-2">
                                         Manage Cards <ChevronRight className="h-4 w-4" />
                                     </Link>
@@ -307,7 +307,7 @@ export default function DashboardClient({
                                         {activeCards.slice(0, 2).map((card: any, i: number) => (
                                             <motion.div key={card._id} initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 + (i * 0.1) }} className="hover:scale-[1.03] transition-transform duration-500 group">
                                                 <div className="relative">
-                                                    <div className="absolute -inset-1 bg-gradient-to-r from-orange-400 to-orange-600 rounded-[2rem] opacity-0 group-hover:opacity-20 blur-lg transition-opacity" />
+                                                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-blue-600 rounded-[2rem] opacity-0 group-hover:opacity-20 blur-lg transition-opacity" />
                                                     <CardComponent card={card} showDetails={true} />
                                                 </div>
                                             </motion.div>
@@ -322,7 +322,7 @@ export default function DashboardClient({
                                             <h3 className="text-lg font-black text-slate-800 uppercase tracking-tight">No Active Cards</h3>
                                             <p className="text-sm text-slate-400 font-bold mt-1">Add a digital or physical card to start making payments.</p>
                                         </div>
-                                        <Button asChild size="lg" className="bg-slate-900 hover:bg-orange-600 text-white text-xs md:text-sm font-black rounded-xl h-12 px-8 transition-all uppercase tracking-widest">
+                                        <Button asChild size="lg" className="bg-slate-900 hover:bg-blue-600 text-white text-xs md:text-sm font-black rounded-xl h-12 px-8 transition-all uppercase tracking-widest">
                                             <Link href="/dashboard/card/apply">Add New Card</Link>
                                         </Button>
                                     </div>
@@ -354,7 +354,7 @@ export default function DashboardClient({
                                             <div className="flex items-center gap-4">
                                                 <div className={cn(
                                                     "h-10 w-10 md:h-12 md:w-12 rounded-2xl flex items-center justify-center shadow-sm transition-transform group-hover:scale-110",
-                                                    transfer.txType === "credit" ? "bg-emerald-50 text-emerald-500 border border-emerald-100" : "bg-orange-50 text-orange-500 border border-orange-100"
+                                                    transfer.txType === "credit" ? "bg-emerald-50 text-emerald-500 border border-emerald-100" : "bg-blue-50 text-blue-500 border border-blue-100"
                                                 )}>
                                                     {transfer.txType === "credit"
                                                         ? <ArrowDownLeft className="h-5 w-5 md:h-6 md:w-6" />
@@ -391,7 +391,7 @@ export default function DashboardClient({
                             </div>
                             <div className="p-4 space-y-2">
                                 {[
-                                    { href: "/dashboard/transfer", label: "Transfer Money", sub: "Send funds globally", icon: ArrowUpRight, iconBg: "bg-orange-50", iconColor: "text-orange-500" },
+                                    { href: "/dashboard/transfer", label: "Transfer Money", sub: "Send funds globally", icon: ArrowUpRight, iconBg: "bg-blue-50", iconColor: "text-blue-500" },
                                     { href: "/dashboard/transactions", label: "Transaction History", sub: "Review your activity", icon: History, iconBg: "bg-blue-50", iconColor: "text-blue-500" },
                                     { href: "/dashboard/loans", label: "Loans & Credit", sub: "Borrowing services", icon: Landmark, iconBg: "bg-purple-50", iconColor: "text-purple-500" },
                                     { href: "/dashboard/beneficiaries", label: "Saved Beneficiaries", sub: "Manage recipients", icon: Users, iconBg: "bg-emerald-50", iconColor: "text-emerald-500" },
@@ -402,10 +402,10 @@ export default function DashboardClient({
                                             <action.icon className="h-5 w-5" />
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-sm md:text-base font-black text-slate-900 group-hover:text-orange-600 transition-colors uppercase tracking-tight">{action.label}</p>
+                                            <p className="text-sm md:text-base font-black text-slate-900 group-hover:text-blue-600 transition-colors uppercase tracking-tight">{action.label}</p>
                                             <p className="text-[10px] md:text-xs text-slate-400 font-bold uppercase tracking-widest mt-0.5 opacity-60">{action.sub}</p>
                                         </div>
-                                        <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-orange-400 transition-all translate-x-0 group-hover:translate-x-1" />
+                                        <ChevronRight className="h-4 w-4 text-slate-300 group-hover:text-blue-400 transition-all translate-x-0 group-hover:translate-x-1" />
                                     </Link>
                                 ))}
                             </div>
@@ -413,16 +413,16 @@ export default function DashboardClient({
 
                         {/* Account Overview */}
                         <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl p-8 text-white space-y-6 relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-600/20 rounded-full blur-3xl pointer-events-none group-hover:scale-150 transition-transform duration-1000" />
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl pointer-events-none group-hover:scale-150 transition-transform duration-1000" />
                             <h3 className="text-xs font-black text-white/30 uppercase tracking-[0.3em] mb-6">Account Overview</h3>
                             <div className="space-y-5">
                                 <div className="flex justify-between items-center group/item cursor-default">
                                     <span className="text-xs md:text-sm text-white/40 font-bold uppercase tracking-widest">Account Number</span>
-                                    <span className="text-xs md:text-sm font-mono font-bold text-white group-hover/item:text-orange-400 transition-colors">{bankNumber.match(/.{1,4}/g)?.join(' ')}</span>
+                                    <span className="text-xs md:text-sm font-mono font-bold text-white group-hover/item:text-blue-400 transition-colors">{bankNumber.match(/.{1,4}/g)?.join(' ')}</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                     <span className="text-xs md:text-sm text-white/40 font-bold uppercase tracking-widest">Account Type</span>
-                                    <span className="text-xs md:text-sm font-black text-orange-500 uppercase italic">User</span>
+                                    <span className="text-xs md:text-sm font-black text-blue-500 uppercase italic">User</span>
                                 </div>
                                 <div className="flex justify-between items-center">
                                     <span className="text-xs md:text-sm text-white/40 font-bold uppercase tracking-widest">Verification Status</span>

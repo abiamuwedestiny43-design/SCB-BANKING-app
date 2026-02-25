@@ -95,7 +95,7 @@ export default function COTVerificationPage() {
           <motion.div {...fadeIn}>
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-lg bg-orange-50 flex items-center justify-center text-orange-600">
+                <div className="h-9 w-9 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
                   <CreditCard className="h-5 w-5" />
                 </div>
                 <div>
@@ -118,7 +118,7 @@ export default function COTVerificationPage() {
                 <Lock className="h-7 w-7" />
               </div>
               <div className="space-y-1">
-                <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight italic">Transfer <span className="text-orange-600">Verification</span></h2>
+                <h2 className="text-2xl md:text-3xl font-black text-slate-900 uppercase tracking-tight italic">Transfer <span className="text-blue-600">Verification</span></h2>
                 <p className="text-sm md:text-base text-slate-500 font-bold uppercase tracking-widest opacity-60 max-w-sm">
                   To protect your account, please enter the <span className="font-bold text-slate-700">Clearance Code (COT)</span> provided to you.
                 </p>
@@ -144,14 +144,14 @@ export default function COTVerificationPage() {
                     onChange={(e) => setCotCode(e.target.value.toUpperCase())}
                     placeholder="ENTER CODE"
                     disabled={isLoading || isVerified}
-                    className="h-16 text-center text-3xl md:text-4xl font-black tracking-[0.4em] bg-slate-50 border-slate-200 rounded-2xl focus:border-orange-400 focus:bg-white placeholder:text-slate-200 text-slate-900 transition-all uppercase italic"
+                    className="h-16 text-center text-3xl md:text-4xl font-black tracking-[0.4em] bg-slate-50 border-slate-200 rounded-2xl focus:border-blue-400 focus:bg-white placeholder:text-slate-200 text-slate-900 transition-all uppercase italic"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <Button
                     type="submit"
-                    className="w-full bg-slate-900 hover:bg-orange-600 text-white font-black h-16 rounded-2xl transition-all shadow-xl uppercase tracking-widest italic"
+                    className="w-full bg-slate-900 hover:bg-blue-600 text-white font-black h-16 rounded-2xl transition-all shadow-xl uppercase tracking-widest italic"
                     disabled={isLoading || isVerified}
                   >
                     {isLoading ? (
@@ -183,7 +183,7 @@ export default function COTVerificationPage() {
         {/* Progress Dots */}
         <div className="flex items-center justify-center gap-2 pt-2">
           {[1, 0, 0, 0, 0, 0].map((active, i) => (
-            <div key={i} className={cn("h-1.5 rounded-full transition-all", active ? "w-6 bg-orange-500" : "w-1.5 bg-slate-300")} />
+            <div key={i} className={cn("h-1.5 rounded-full transition-all", active ? "w-6 bg-blue-500" : "w-1.5 bg-slate-300")} />
           ))}
         </div>
       </div>

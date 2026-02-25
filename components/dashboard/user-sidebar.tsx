@@ -60,17 +60,17 @@ export default function UserSidebar({ user }: UserSidebarProps) {
           {/* Logo */}
           <div className="px-6 py-5 border-b border-slate-100">
             <Link href="/" className="flex items-center gap-3" onClick={() => setIsMobileMenuOpen(false)}>
-              <div className="h-8 w-8 rounded-lg bg-orange-600 flex items-center justify-center flex-shrink-0">
+              <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center flex-shrink-0">
                 <ShieldCheck className="h-5 w-5 text-white" />
               </div>
-              <span className="text-base md:text-lg font-bold text-slate-900 tracking-tight">Danamon Bank</span>
+              <span className="text-base md:text-lg font-bold text-slate-900 tracking-tight">SCB BANKING</span>
             </Link>
           </div>
 
           {/* User profile */}
           <div className="px-5 py-4 border-b border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 font-bold text-base flex-shrink-0 overflow-hidden">
+              <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 font-bold text-base flex-shrink-0 overflow-hidden">
                 {user.profileImage
                   ? <img src={user.profileImage} alt="Profile" className="w-full h-full object-cover" />
                   : user.bankInfo.bio.firstname[0]
@@ -97,14 +97,14 @@ export default function UserSidebar({ user }: UserSidebarProps) {
                   className={cn(
                     "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm md:text-base font-medium transition-all group",
                     isActive
-                      ? "bg-orange-50 text-orange-700 shadow-sm"
+                      ? "bg-blue-50 text-blue-700 shadow-sm"
                       : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
                   )}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <item.icon className={cn("h-5 w-5 flex-shrink-0 transition-colors", isActive ? "text-orange-600" : "text-slate-400 group-hover:text-slate-600")} />
+                  <item.icon className={cn("h-5 w-5 flex-shrink-0 transition-colors", isActive ? "text-blue-600" : "text-slate-400 group-hover:text-slate-600")} />
                   <span>{item.name}</span>
-                  {isActive && <div className="ml-auto h-2 w-2 rounded-full bg-orange-500 shadow-sm shadow-orange-500/50" />}
+                  {isActive && <div className="ml-auto h-2 w-2 rounded-full bg-blue-500 shadow-sm shadow-blue-500/50" />}
                 </Link>
               )
             })}

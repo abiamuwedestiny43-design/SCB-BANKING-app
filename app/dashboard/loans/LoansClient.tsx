@@ -33,7 +33,7 @@ export default function LoansClient({ loans }: LoansClientProps) {
                             <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">Manage your financing options</p>
                         </div>
                     </div>
-                    <Button asChild size="sm" className="bg-slate-900 hover:bg-orange-600 text-white rounded-xl font-black text-sm uppercase tracking-widest transition-all italic h-12 px-6">
+                    <Button asChild size="sm" className="bg-slate-900 hover:bg-blue-600 text-white rounded-xl font-black text-sm uppercase tracking-widest transition-all italic h-12 px-6">
                         <Link href="/dashboard/loans/apply">
                             <Plus className="h-4 w-4" /> Apply for Loan
                         </Link>
@@ -43,7 +43,7 @@ export default function LoansClient({ loans }: LoansClientProps) {
                 {/* Stats Row */}
                 <div className="grid grid-cols-3 gap-3">
                     {[
-                        { label: "Active Loans", val: activeLoans.length, icon: TrendingUp, color: "text-orange-600", bg: "bg-orange-50" },
+                        { label: "Active Loans", val: activeLoans.length, icon: TrendingUp, color: "text-blue-600", bg: "bg-blue-50" },
                         { label: "Processing", val: pendingLoans.length, icon: Clock, color: "text-yellow-600", bg: "bg-yellow-50" },
                         { label: "Completed", val: completedLoans.length, icon: CheckCircle2, color: "text-slate-500", bg: "bg-slate-50" },
                     ].map((item, i) => (
@@ -72,7 +72,7 @@ export default function LoansClient({ loans }: LoansClientProps) {
                                 <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">No active loans</h3>
                                 <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60 mt-1">Apply for a loan to get started.</p>
                             </div>
-                            <Button asChild size="sm" className="bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-black text-xs md:text-sm uppercase tracking-widest italic h-12 px-8">
+                            <Button asChild size="sm" className="bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black text-xs md:text-sm uppercase tracking-widest italic h-12 px-8">
                                 <Link href="/dashboard/loans/apply">Apply Now</Link>
                             </Button>
                         </div>
@@ -103,9 +103,9 @@ export default function LoansClient({ loans }: LoansClientProps) {
                         {activeLoans.length > 0 && (
                             <div className="space-y-3">
                                 <div className="flex items-center gap-2 px-1">
-                                    <TrendingUp className="h-4 w-4 text-orange-500" />
+                                    <TrendingUp className="h-4 w-4 text-blue-500" />
                                     <h2 className="text-sm md:text-base font-black text-slate-600 uppercase tracking-widest italic">Active Loans</h2>
-                                    <span className="ml-auto bg-orange-50 text-orange-700 text-[10px] md:text-xs font-black px-3 py-1 rounded-full uppercase italic">{activeLoans.length}</span>
+                                    <span className="ml-auto bg-blue-50 text-blue-700 text-[10px] md:text-xs font-black px-3 py-1 rounded-full uppercase italic">{activeLoans.length}</span>
                                 </div>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {activeLoans.map((loan, idx) => (

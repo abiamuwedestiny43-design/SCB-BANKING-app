@@ -126,7 +126,7 @@ export default function AdminEditUserPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4F6FA] flex flex-col items-center justify-center gap-4">
-        <Cpu className="w-10 h-10 text-orange-600 animate-spin" />
+        <Cpu className="w-10 h-10 text-blue-600 animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Loading Customer Data...</p>
       </div>
     )
@@ -138,12 +138,12 @@ export default function AdminEditUserPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="icon" onClick={() => router.back()} className="h-10 w-10 rounded-xl border-slate-200 hover:border-orange-500 hover:text-orange-600 transition-all">
+          <Button variant="outline" size="icon" onClick={() => router.back()} className="h-10 w-10 rounded-xl border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-all">
             <ChevronLeft className="h-5 w-5" />
           </Button>
           <div className="space-y-0.5">
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-              Edit <span className="text-orange-600">Customer</span>
+              Edit <span className="text-blue-600">Customer</span>
             </h1>
             <p className="text-sm text-slate-400 font-bold uppercase tracking-widest opacity-60">Update customer profile and account permissions</p>
           </div>
@@ -152,7 +152,7 @@ export default function AdminEditUserPage() {
           <Button
             onClick={onSave}
             disabled={saving}
-            className="h-12 px-8 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-black uppercase tracking-widest text-xs transition-all shadow-lg shadow-orange-600/20"
+            className="h-12 px-8 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black uppercase tracking-widest text-xs transition-all shadow-lg shadow-blue-600/20"
           >
             {saving ? (
               <RefreshCw className="h-4 w-4 mr-2 animate-spin" />
@@ -175,7 +175,7 @@ export default function AdminEditUserPage() {
         {/* Personal Information */}
         <Card className="bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
           <CardHeader className="p-6 border-b border-slate-100 flex flex-row items-center gap-4 space-y-0">
-            <div className="h-10 w-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600">
+            <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
               <UserIcon className="w-5 h-5" />
             </div>
             <div>
@@ -194,23 +194,23 @@ export default function AdminEditUserPage() {
               ].map((item: any) => (
                 <div key={item.field} className="space-y-2">
                   <Label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2">
-                    <item.icon className="w-3 h-3 text-orange-600" /> {item.label}
+                    <item.icon className="w-3 h-3 text-blue-600" /> {item.label}
                   </Label>
                   <Input
                     type={item.type || "text"}
                     value={form[item.field]}
                     onChange={(e) => onChange(item.field, e.target.value)}
-                    className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:border-orange-500 transition-all"
+                    className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:border-blue-500 transition-all"
                   />
                 </div>
               ))}
 
               <div className="space-y-2">
                 <Label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2">
-                  <Fingerprint className="w-3 h-3 text-orange-600" /> Gender
+                  <Fingerprint className="w-3 h-3 text-blue-600" /> Gender
                 </Label>
                 <Select value={form.gender} onValueChange={(v) => onChange("gender", v)}>
-                  <SelectTrigger className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:ring-orange-500/20 text-xs">
+                  <SelectTrigger className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:ring-blue-500/20 text-xs">
                     <SelectValue placeholder="Select" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-slate-100 text-slate-900 rounded-xl">
@@ -224,21 +224,21 @@ export default function AdminEditUserPage() {
 
               <div className="space-y-2">
                 <Label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2">
-                  <Globe className="w-3 h-3 text-orange-600" /> Religion
+                  <Globe className="w-3 h-3 text-blue-600" /> Religion
                 </Label>
                 <Input
                   value={form.religion}
                   onChange={(e) => onChange("religion", e.target.value)}
-                  className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:border-orange-500 transition-all"
+                  className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:border-blue-500 transition-all"
                 />
               </div>
 
               <div className="space-y-2">
                 <Label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1 flex items-center gap-2">
-                  <CreditCard className="w-3 h-3 text-orange-600" /> Primary Currency
+                  <CreditCard className="w-3 h-3 text-blue-600" /> Primary Currency
                 </Label>
                 <Select value={form.currency} onValueChange={(v) => onChange("currency", v)}>
-                  <SelectTrigger className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:ring-orange-500/20 text-xs uppercase tracking-widest">
+                  <SelectTrigger className="bg-slate-50 border-slate-100 rounded-xl h-11 text-slate-900 font-bold focus:ring-blue-500/20 text-xs uppercase tracking-widest">
                     <SelectValue placeholder="Currency" />
                   </SelectTrigger>
                   <SelectContent className="bg-white border-slate-100 text-slate-900 rounded-xl">
@@ -318,7 +318,7 @@ export default function AdminEditUserPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Account Status */}
               <div className="space-y-6">
-                <h3 className="text-xs font-black text-orange-600 uppercase tracking-widest border-b border-orange-100 pb-2">Status & Verification</h3>
+                <h3 className="text-xs font-black text-blue-600 uppercase tracking-widest border-b border-blue-100 pb-2">Status & Verification</h3>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
                     <div className="space-y-0.5">
@@ -400,7 +400,7 @@ export default function AdminEditUserPage() {
                           onChange("roles", newRoles)
                           setRolesInput(newRoles.join(", "))
                         }}
-                        className="h-5 w-5 rounded border-slate-300 text-orange-600 focus:ring-orange-500 cursor-pointer"
+                        className="h-5 w-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
                       />
                       <Label htmlFor={`role-${role}`} className="capitalize font-black text-xs text-slate-500 group-hover:text-slate-900 transition-colors cursor-pointer tracking-widest uppercase">
                         {role.replace("-", " ")}
@@ -422,7 +422,7 @@ export default function AdminEditUserPage() {
         <Button
           onClick={onSave}
           disabled={saving}
-          className="h-11 px-12 rounded-xl bg-slate-900 hover:bg-orange-600 text-white font-black shadow-lg transition-all uppercase tracking-widest text-xs"
+          className="h-11 px-12 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-black shadow-lg transition-all uppercase tracking-widest text-xs"
         >
           {saving ? "Updating..." : "Commit Changes"}
         </Button>

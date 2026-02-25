@@ -69,7 +69,7 @@ const brandStyles = `
 
 export const emailTemplates = {
   welcome: (name: string, accountNumber: string) => ({
-    subject: "Welcome to Danamon Bank - Account Activated",
+    subject: "Welcome to SCB BANKINNG - Account Activated",
     html: `
       <!DOCTYPE html>
       <html>
@@ -358,7 +358,7 @@ export const emailTemplates = {
             <div class="content">
               <div class="badge badge-danger">Security Synchronized</div>
               <h1>Password Updated</h1>
-              <p>Your Danamon Bank password has been successfully changed.</p>
+              <p>Your SCB BANKINNG password has been successfully changed.</p>
               
               <div class="info-box">
                 <div class="info-label">Change Status</div>
@@ -481,7 +481,7 @@ export const emailTemplates = {
   }),
 
   cardApplication: (name: string, cardType: string, vendor: string) => ({
-    subject: "Danamon Bank Card Application Request",
+    subject: "SCB BANKINNG Card Application Request",
     html: `
       <!DOCTYPE html>
       <html>

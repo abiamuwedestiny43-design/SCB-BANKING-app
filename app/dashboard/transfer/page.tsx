@@ -202,7 +202,7 @@ export default function TransferPage() {
             onClick={() => setTransferType("local")}
             className={cn(
               "flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm md:text-base font-black uppercase tracking-widest transition-all italic",
-              transferType === "local" ? "bg-orange-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-700 hover:bg-slate-50"
+              transferType === "local" ? "bg-blue-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-700 hover:bg-slate-50"
             )}
           >
             <MapPin className="h-4 w-4" /> Local Transfer
@@ -232,8 +232,8 @@ export default function TransferPage() {
           {beneficiaries.length > 0 && (
             <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4">
               <div className="flex items-center gap-2 mb-4">
-                <BookUser className="h-4 w-4 text-orange-500" />
-                <p className="text-xl md:text-3xl font-black text-slate-800 uppercase tracking-tight italic">Saved <span className="text-orange-600">Beneficiaries</span></p>
+                <BookUser className="h-4 w-4 text-blue-500" />
+                <p className="text-xl md:text-3xl font-black text-slate-800 uppercase tracking-tight italic">Saved <span className="text-blue-600">Beneficiaries</span></p>
               </div>
               <div className="flex gap-2 overflow-x-auto pb-1">
                 <button
@@ -241,7 +241,7 @@ export default function TransferPage() {
                   onClick={() => setSelectedBeneficiaryId(null)}
                   className={cn(
                     "flex-shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border text-xs transition-all",
-                    !selectedBeneficiaryId ? "border-orange-500 bg-orange-50 text-orange-700" : "border-slate-100 text-slate-500 hover:border-slate-200"
+                    !selectedBeneficiaryId ? "border-blue-500 bg-blue-50 text-blue-700" : "border-slate-100 text-slate-500 hover:border-slate-200"
                   )}
                 >
                   <div className="h-7 w-7 rounded-full bg-slate-100 flex items-center justify-center">
@@ -256,10 +256,10 @@ export default function TransferPage() {
                     onClick={() => setSelectedBeneficiaryId(b._id)}
                     className={cn(
                       "flex-shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border text-xs transition-all min-w-[60px]",
-                      selectedBeneficiaryId === b._id ? "border-orange-500 bg-orange-50 text-orange-700" : "border-slate-100 text-slate-500 hover:border-slate-200"
+                      selectedBeneficiaryId === b._id ? "border-blue-500 bg-blue-50 text-blue-700" : "border-slate-100 text-slate-500 hover:border-slate-200"
                     )}
                   >
-                    <div className="h-7 w-7 rounded-full bg-orange-100 flex items-center justify-center font-bold text-orange-600 text-xs">
+                    <div className="h-7 w-7 rounded-full bg-blue-100 flex items-center justify-center font-bold text-blue-600 text-xs">
                       {b.bankInfo.bankHolder[0]}
                     </div>
                     <span className="font-medium text-[10px] truncate max-w-[56px]">{b.bankInfo.bankHolder.split(' ')[0]}</span>
@@ -272,7 +272,7 @@ export default function TransferPage() {
           {/* Recipient Details */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 space-y-4">
             <h2 className="text-xl md:text-3xl font-black text-slate-800 uppercase tracking-tight italic flex items-center gap-2">
-              <User className="h-6 w-6 text-slate-400" /> Recipient <span className="text-orange-600">Identity Matrix</span>
+              <User className="h-6 w-6 text-slate-400" /> Recipient <span className="text-blue-600">Identity Matrix</span>
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
@@ -284,7 +284,7 @@ export default function TransferPage() {
                   onChange={(e) => handleChange("bankName", e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 transition-all"
+                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 transition-all"
                 />
               </div>
               <div className="space-y-1.5">
@@ -296,7 +296,7 @@ export default function TransferPage() {
                   onChange={(e) => handleChange("accountNumber", e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-12 text-sm md:text-base font-mono font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 transition-all"
+                  className="h-12 text-sm md:text-base font-mono font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 transition-all"
                 />
               </div>
               <div className="space-y-1.5 sm:col-span-2">
@@ -308,7 +308,7 @@ export default function TransferPage() {
                   onChange={(e) => handleChange("accountHolder", e.target.value)}
                   required
                   disabled={isLoading}
-                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 transition-all"
+                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 transition-all"
                 />
               </div>
               <div className="space-y-1.5">
@@ -319,7 +319,7 @@ export default function TransferPage() {
                   value={formData.branchName}
                   onChange={(e) => handleChange("branchName", e.target.value)}
                   disabled={isLoading}
-                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 transition-all"
+                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 transition-all"
                 />
               </div>
               <div className="space-y-1.5">
@@ -332,7 +332,7 @@ export default function TransferPage() {
                   value={formData.routingCode}
                   onChange={(e) => handleChange("routingCode", e.target.value)}
                   disabled={isLoading}
-                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 transition-all"
+                  className="h-12 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 transition-all"
                 />
               </div>
               <div className="space-y-1.5">
@@ -368,7 +368,7 @@ export default function TransferPage() {
 
           {/* Amount */}
           <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 space-y-4">
-            <h2 className="text-xl md:text-3xl font-black text-slate-800 uppercase tracking-tight italic">Transaction <span className="text-orange-600">Metrics</span></h2>
+            <h2 className="text-xl md:text-3xl font-black text-slate-800 uppercase tracking-tight italic">Transaction <span className="text-blue-600">Metrics</span></h2>
             <div className="space-y-1.5">
               <Label htmlFor="amount" className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">Transfer Amount</Label>
               <div className="relative">
@@ -384,7 +384,7 @@ export default function TransferPage() {
                   onChange={(e) => handleChange("amount", e.target.value)}
                   required
                   disabled={isLoading}
-                  className="pl-12 h-20 text-4xl md:text-7xl font-black rounded-2xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 italic tracking-tighter transition-all"
+                  className="pl-12 h-20 text-4xl md:text-7xl font-black rounded-2xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 italic tracking-tighter transition-all"
                 />
               </div>
             </div>
@@ -396,7 +396,7 @@ export default function TransferPage() {
                 value={formData.description}
                 onChange={(e) => handleChange("description", e.target.value)}
                 disabled={isLoading}
-                className="h-24 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-orange-400 focus:ring-orange-400/10 resize-none transition-all"
+                className="h-24 text-sm md:text-base font-bold rounded-xl border-slate-200 bg-slate-50 focus:bg-white focus:border-blue-400 focus:ring-blue-400/10 resize-none transition-all"
               />
             </div>
             <div className="space-y-1.5">
@@ -415,7 +415,7 @@ export default function TransferPage() {
                     <RadioGroupItem value={type.id} id={type.id} className="peer sr-only" />
                     <Label
                       htmlFor={type.id}
-                      className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:bg-slate-100 peer-data-[state=checked]:border-orange-500 peer-data-[state=checked]:bg-orange-50 cursor-pointer transition-all"
+                      className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-2.5 hover:bg-slate-100 peer-data-[state=checked]:border-blue-500 peer-data-[state=checked]:bg-blue-50 cursor-pointer transition-all"
                     >
                       <span className="text-xs font-bold text-slate-800">{type.label}</span>
                       <span className="text-[9px] text-slate-400 mt-0.5">{type.desc}</span>
@@ -438,7 +438,7 @@ export default function TransferPage() {
                   <RadioGroupItem value={choice.id} id={`save-${choice.id}`} className="peer sr-only" />
                   <Label
                     htmlFor={`save-${choice.id}`}
-                    className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-3.5 hover:bg-slate-100 peer-data-[state=checked]:border-orange-500 peer-data-[state=checked]:bg-orange-50 cursor-pointer transition-all text-sm md:text-base font-black uppercase tracking-widest italic"
+                    className="flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-3 py-3.5 hover:bg-slate-100 peer-data-[state=checked]:border-blue-500 peer-data-[state=checked]:bg-blue-50 cursor-pointer transition-all text-sm md:text-base font-black uppercase tracking-widest italic"
                   >
                     {choice.label}
                   </Label>
@@ -451,7 +451,7 @@ export default function TransferPage() {
           <Button
             type="submit"
             disabled={isLoading || !canTransferAll}
-            className="w-full h-16 bg-slate-900 hover:bg-orange-600 text-white rounded-2xl font-black text-sm md:text-base border-none shadow-xl transition-all uppercase tracking-widest italic group"
+            className="w-full h-16 bg-slate-900 hover:bg-blue-600 text-white rounded-2xl font-black text-sm md:text-base border-none shadow-xl transition-all uppercase tracking-widest italic group"
           >
             {isLoading ? (
               <div className="flex items-center gap-2">
@@ -470,8 +470,8 @@ export default function TransferPage() {
       <Dialog open={showOtpDialog} onOpenChange={setShowOtpDialog}>
         <DialogContent className="max-w-sm bg-white rounded-2xl border border-slate-100 shadow-xl p-6">
           <DialogHeader className="text-center space-y-2">
-            <div className="h-12 w-12 bg-orange-50 border border-orange-100 rounded-xl flex items-center justify-center mx-auto">
-              <ShieldCheck className="h-6 w-6 text-orange-500" />
+            <div className="h-12 w-12 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-center mx-auto">
+              <ShieldCheck className="h-6 w-6 text-blue-500" />
             </div>
             <DialogTitle className="text-base font-bold text-slate-900">Security Verification</DialogTitle>
             <DialogDescription className="text-xs text-slate-500">
@@ -484,12 +484,12 @@ export default function TransferPage() {
               value={otpCode}
               onChange={(e) => setOtpCode(e.target.value)}
               maxLength={6}
-              className="h-12 text-center text-2xl font-bold tracking-widest border-slate-200 focus:border-orange-400 rounded-xl"
+              className="h-12 text-center text-2xl font-bold tracking-widest border-slate-200 focus:border-blue-400 rounded-xl"
             />
             <Button
               onClick={handleOtpVerification}
               disabled={isLoading}
-              className="w-full h-10 bg-orange-600 hover:bg-orange-700 text-white rounded-xl font-semibold text-xs border-none"
+              className="w-full h-10 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold text-xs border-none"
             >
               {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify & Complete"}
             </Button>

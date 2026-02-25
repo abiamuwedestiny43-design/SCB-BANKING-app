@@ -114,7 +114,7 @@ export default function ResetPasswordPage() {
                             </Alert>
                         )}
                         {message && (
-                            <Alert className="bg-orange-500/20 text-orange-100 border-orange-500/50">
+                            <Alert className="bg-blue-500/20 text-blue-100 border-blue-500/50">
                                 <AlertDescription>{message}</AlertDescription>
                             </Alert>
                         )}

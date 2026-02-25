@@ -24,7 +24,7 @@ export default async function SecurityPage() {
 
         {/* Header */}
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 bg-orange-50 rounded-lg flex items-center justify-center text-orange-500">
+          <div className="h-8 w-8 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500">
             <Shield className="h-4 w-4" />
           </div>
           <div>
@@ -37,8 +37,8 @@ export default async function SecurityPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
             <div className="flex items-center gap-2.5 p-4 border-b border-slate-50">
-              <Shield className="h-4 w-4 text-orange-500" />
-              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Account <span className="text-orange-600">Status</span></h3>
+              <Shield className="h-4 w-4 text-blue-500" />
+              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Account <span className="text-blue-600">Status</span></h3>
             </div>
             <div className="p-4 space-y-3">
               {[
@@ -64,7 +64,7 @@ export default async function SecurityPage() {
           <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
             <div className="flex items-center gap-2.5 p-4 border-b border-slate-50">
               <Smartphone className="h-4 w-4 text-blue-500" />
-              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">App <span className="text-orange-600">Settings</span></h3>
+              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">App <span className="text-blue-600">Settings</span></h3>
             </div>
             <div className="p-4 space-y-3">
               {[
@@ -78,7 +78,7 @@ export default async function SecurityPage() {
                   <span className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-widest">{item.label}</span>
                   <Badge className={cn(
                     "text-[9px] md:text-[10px] font-black px-2 py-0.5 rounded border uppercase italic tracking-widest",
-                    item.active ? "bg-orange-50 text-orange-600 border-orange-100" : "bg-slate-50 text-slate-500 border-slate-200"
+                    item.active ? "bg-blue-50 text-blue-600 border-blue-100" : "bg-slate-50 text-slate-500 border-slate-200"
                   )}>
                     {item.value}
                   </Badge>
@@ -92,8 +92,8 @@ export default async function SecurityPage() {
         <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
           <div className="flex items-center justify-between p-4 border-b border-slate-50">
             <div className="flex items-center gap-2.5">
-              <Clock className="h-4 w-4 text-orange-500" />
-              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Activity <span className="text-orange-600">Log</span></h3>
+              <Clock className="h-4 w-4 text-blue-500" />
+              <h3 className="text-base md:text-lg font-black text-slate-900 uppercase tracking-tight italic">Activity <span className="text-blue-600">Log</span></h3>
             </div>
             <span className="text-[10px] md:text-xs font-black text-slate-400 uppercase tracking-widest italic opacity-60">Recent login history</span>
           </div>

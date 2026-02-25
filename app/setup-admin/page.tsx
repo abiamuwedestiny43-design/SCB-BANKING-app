@@ -41,14 +41,14 @@ export default function SetupAdminPage() {
                 <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 shadow-2xl">
                     {/* Header */}
                     <div className="text-center mb-8">
-                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 mb-4">
-                            <Shield className="w-8 h-8 text-orange-400" />
+                        <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/20 mb-4">
+                            <Shield className="w-8 h-8 text-blue-400" />
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black text-white mb-2">
                             Admin Setup
                         </h1>
                         <p className="text-slate-400 font-medium">
-                            Initialize your super admin account for Danamon Bank
+                            Initialize your super admin account for SCB BANKING
                         </p>
                     </div>
 
@@ -71,7 +71,7 @@ export default function SetupAdminPage() {
                         <button
                             onClick={createAdmin}
                             disabled={loading}
-                            className="w-full bg-orange-500 hover:bg-orange-400 text-white font-black py-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-lg"
+                            className="w-full bg-blue-500 hover:bg-blue-400 text-white font-black py-4 rounded-xl transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-lg"
                         >
                             {loading ? (
                                 <>
@@ -180,7 +180,7 @@ export default function SetupAdminPage() {
 
                             <a
                                 href="/login"
-                                className="block w-full bg-orange-500 hover:bg-orange-400 text-white font-black py-4 rounded-xl text-center transition-all"
+                                className="block w-full bg-blue-500 hover:bg-blue-400 text-white font-black py-4 rounded-xl text-center transition-all"
                             >
                                 Go to Login Page →
                             </a>

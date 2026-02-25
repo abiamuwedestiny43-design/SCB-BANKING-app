@@ -54,11 +54,11 @@ export default async function UsersPage({ searchParams }: { searchParams: { sear
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Customer <span className="text-orange-600">Directory</span>
+            Customer <span className="text-blue-600">Directory</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">Manage all registered bank customers and their accounts.</p>
         </div>
-        <Button asChild className="bg-orange-600 hover:bg-orange-700 text-white font-black h-12 px-6 rounded-2xl shadow-sm transition-all gap-2">
+        <Button asChild className="bg-blue-600 hover:bg-blue-700 text-white font-black h-12 px-6 rounded-2xl shadow-sm transition-all gap-2">
           <Link href="/admin/users/create" className="flex items-center gap-2">
             <Plus className="h-4 w-4" />
             <span className="uppercase tracking-widest text-xs">Add Customer</span>
@@ -75,10 +75,10 @@ export default async function UsersPage({ searchParams }: { searchParams: { sear
               name="search"
               placeholder="Search by name, email, or account number..."
               defaultValue={searchParams.search}
-              className="pl-10 bg-slate-50 border-slate-200 rounded-xl h-11 text-slate-900 focus:border-orange-500 transition-all font-medium placeholder:text-slate-400"
+              className="pl-10 bg-slate-50 border-slate-200 rounded-xl h-11 text-slate-900 focus:border-blue-500 transition-all font-medium placeholder:text-slate-400"
             />
           </div>
-          <Button type="submit" className="h-11 px-6 rounded-xl bg-slate-900 hover:bg-orange-600 text-white font-black transition-all uppercase tracking-widest text-xs">
+          <Button type="submit" className="h-11 px-6 rounded-xl bg-slate-900 hover:bg-blue-600 text-white font-black transition-all uppercase tracking-widest text-xs">
             Search
           </Button>
           {searchParams.search && (
@@ -92,7 +92,7 @@ export default async function UsersPage({ searchParams }: { searchParams: { sear
       {/* Customers Table */}
       <Suspense fallback={
         <div className="flex flex-col items-center justify-center p-16 gap-4 bg-white border border-slate-100 rounded-2xl shadow-sm">
-          <Activity className="w-8 h-8 text-orange-600 animate-spin" />
+          <Activity className="w-8 h-8 text-blue-600 animate-spin" />
           <p className="text-xs font-black text-slate-400 tracking-widest uppercase">Loading customers...</p>
         </div>
       }>
@@ -114,8 +114,8 @@ async function UsersTable({ searchQuery }: { searchQuery?: string }) {
           </h2>
           <p className="text-xs font-black text-slate-400 uppercase tracking-widest mt-1">{users.length} {users.length === 1 ? 'customer' : 'customers'} found</p>
         </div>
-        <div className="px-4 py-2 bg-orange-50 border-2 border-orange-200 rounded-2xl">
-          <p className="text-xs font-black text-orange-600 uppercase tracking-widest">{users.length} Total</p>
+        <div className="px-4 py-2 bg-blue-50 border-2 border-blue-200 rounded-2xl">
+          <p className="text-xs font-black text-blue-600 uppercase tracking-widest">{users.length} Total</p>
         </div>
       </div>
       <div className="overflow-x-auto">
@@ -149,7 +149,7 @@ async function UsersTable({ searchQuery }: { searchQuery?: string }) {
                         <div className={cn("absolute -bottom-1 -right-1 h-4 w-4 rounded-full border-2 border-white", user.verified ? "bg-emerald-500" : "bg-red-500")}></div>
                       </div>
                       <div>
-                        <Link href={`/admin/users/${user.id}`} className="block text-sm font-black text-slate-900 hover:text-orange-600 transition-colors">
+                        <Link href={`/admin/users/${user.id}`} className="block text-sm font-black text-slate-900 hover:text-blue-600 transition-colors">
                           {user.name}
                         </Link>
                         <div className="flex gap-1.5 mt-1">
@@ -167,7 +167,7 @@ async function UsersTable({ searchQuery }: { searchQuery?: string }) {
                       <div className="flex items-center gap-2 text-xs">
                         <Mail className="w-3.5 h-3.5 text-slate-400" /> {user.email}
                       </div>
-                      <div className="flex items-center gap-2 text-xs font-black text-orange-600 uppercase tracking-widest">
+                      <div className="flex items-center gap-2 text-xs font-black text-blue-600 uppercase tracking-widest">
                         <CreditCard className="w-3.5 h-3.5" /> {user.bankNumber}
                       </div>
                     </div>

@@ -64,20 +64,20 @@ export default async function UserDetailsPage({ params }: { params: { id: string
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl border-slate-200 hover:border-orange-500 hover:text-orange-600 transition-all">
+          <Button variant="outline" size="icon" asChild className="h-10 w-10 rounded-xl border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-all">
             <Link href="/admin/users">
               <ArrowLeft className="h-5 w-5" />
             </Link>
           </Button>
           <div className="space-y-0.5">
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-              Customer <span className="text-orange-600">Profile</span>
+              Customer <span className="text-blue-600">Profile</span>
             </h1>
             <p className="text-sm text-slate-400 font-bold uppercase tracking-widest opacity-60">Full account details and activity</p>
           </div>
         </div>
         <div className="flex gap-3">
-          <Button asChild variant="outline" className="h-10 px-5 rounded-xl border-slate-200 font-black uppercase tracking-widest text-xs hover:border-orange-500 hover:text-orange-600 transition-all gap-2">
+          <Button asChild variant="outline" className="h-10 px-5 rounded-xl border-slate-200 font-black uppercase tracking-widest text-xs hover:border-blue-500 hover:text-blue-600 transition-all gap-2">
             <Link href={`/admin/users/${params.id}/edit`}>
               <Edit className="h-4 w-4" /> Edit Customer
             </Link>
@@ -88,7 +88,7 @@ export default async function UserDetailsPage({ params }: { params: { id: string
 
       <Suspense fallback={
         <div className="flex flex-col items-center justify-center p-16 gap-4 bg-white border border-slate-100 rounded-2xl shadow-sm">
-          <Activity className="w-8 h-8 text-orange-600 animate-spin" />
+          <Activity className="w-8 h-8 text-blue-600 animate-spin" />
           <p className="text-xs font-black text-slate-400 tracking-widest uppercase">Loading customer details...</p>
         </div>
       }>
@@ -125,7 +125,7 @@ async function UserDetailsContent({ userId }: { userId: string }) {
               <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tighter">{user.name}</h2>
               <div className="flex flex-wrap gap-2 mt-2">
                 {user.roles.map((role) => (
-                  <Badge key={role} className="bg-orange-50 text-orange-700 border border-orange-200 text-xs font-black uppercase tracking-widest px-3 py-1">
+                  <Badge key={role} className="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-black uppercase tracking-widest px-3 py-1">
                     {role}
                   </Badge>
                 ))}
@@ -141,7 +141,7 @@ async function UserDetailsContent({ userId }: { userId: string }) {
             {/* Account Info */}
             <div className="space-y-5">
               <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
-                <CreditCard className="w-3.5 h-3.5 text-orange-600" /> Account Information
+                <CreditCard className="w-3.5 h-3.5 text-blue-600" /> Account Information
               </h3>
               {[
                 { label: "Email Address", value: user.email, icon: Mail },
@@ -153,7 +153,7 @@ async function UserDetailsContent({ userId }: { userId: string }) {
                   <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1 flex items-center gap-1.5">
                     <item.icon className="w-3 h-3" /> {item.label}
                   </p>
-                  <p className={cn("text-sm font-black text-slate-900", item.mono && "font-mono text-orange-600")}>{item.value}</p>
+                  <p className={cn("text-sm font-black text-slate-900", item.mono && "font-mono text-blue-600")}>{item.value}</p>
                 </div>
               ))}
             </div>
@@ -240,7 +240,7 @@ async function UserDetailsContent({ userId }: { userId: string }) {
       <div className="lg:col-span-4 space-y-6">
 
         {/* Balance Card */}
-        <div className="bg-white rounded-2xl shadow-sm border-2 border-orange-200 p-6">
+        <div className="bg-white rounded-2xl shadow-sm border-2 border-blue-200 p-6">
           <p className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">Account Balance</p>
           <p className="text-4xl font-black text-slate-900 tracking-tighter italic">
             {formatCurrency(user.balance, user.currency)}
@@ -251,7 +251,7 @@ async function UserDetailsContent({ userId }: { userId: string }) {
         {/* Account Status */}
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
           <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest mb-4 flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-orange-600" /> Account Status
+            <ShieldCheck className="w-4 h-4 text-blue-600" /> Account Status
           </h3>
           <div className="space-y-3">
             {[
@@ -286,12 +286,12 @@ async function UserDetailsContent({ userId }: { userId: string }) {
         {/* Security Note */}
         <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
           <div className="flex items-center gap-3 mb-3">
-            <div className="h-9 w-9 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center">
-              <Shield className="w-4 h-4 text-orange-600" />
+            <div className="h-9 w-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center">
+              <Shield className="w-4 h-4 text-blue-600" />
             </div>
             <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest">Security Note</h3>
           </div>
-          <p className="text-sm text-slate-500 font-medium leading-relaxed border-l-4 border-orange-200 pl-4">
+          <p className="text-sm text-slate-500 font-medium leading-relaxed border-l-4 border-blue-200 pl-4">
             Account security is in good standing. No suspicious activity detected. All transactions originate from verified locations.
           </p>
         </div>

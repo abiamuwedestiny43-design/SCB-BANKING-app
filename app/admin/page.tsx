@@ -77,7 +77,7 @@ export default function AdminDashboardPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4F6FA] flex flex-col items-center justify-center gap-4">
-        <Activity className="w-10 h-10 text-orange-600 animate-spin" />
+        <Activity className="w-10 h-10 text-blue-600 animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest leading-none">Initializing Dashboard...</p>
       </div>
     )
@@ -90,14 +90,14 @@ export default function AdminDashboardPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Executive <span className="text-orange-600">Oversight</span>
+            Executive <span className="text-blue-600">Oversight</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
             Real-time operational monitoring and system analytics.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <Button asChild className="h-12 px-6 rounded-2xl bg-slate-900 hover:bg-orange-600 text-white font-black uppercase tracking-widest text-[10px] transition-all shadow-lg gap-2">
+          <Button asChild className="h-12 px-6 rounded-2xl bg-slate-900 hover:bg-blue-600 text-white font-black uppercase tracking-widest text-[10px] transition-all shadow-lg gap-2">
             <Link href="/admin/users/create">
               <Plus className="h-4 w-4" /> New Customer
             </Link>
@@ -112,7 +112,7 @@ export default function AdminDashboardPage() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[
-          { label: "Total Asset Value", value: formatCurrency(stats.totalBalance, "USD"), icon: Wallet, color: "text-orange-600", bg: "bg-orange-50", trend: "+2.4% vs last mo" },
+          { label: "Total Asset Value", value: formatCurrency(stats.totalBalance, "USD"), icon: Wallet, color: "text-blue-600", bg: "bg-blue-50", trend: "+2.4% vs last mo" },
           { label: "Active Customers", value: stats.activeUsers, icon: Users, color: "text-blue-600", bg: "bg-blue-50", trend: `${stats.totalUsers} total registered` },
           { label: "System Volume", value: stats.totalTransactions, icon: Activity, color: "text-purple-600", bg: "bg-purple-50", trend: `${stats.pendingTransactions} pending auth` },
           { label: "Network Health", value: `${stats.systemHealth}%`, icon: ShieldCheck, color: "text-emerald-600", bg: "bg-emerald-50", trend: "0 active vulnerabilities" },
@@ -147,7 +147,7 @@ export default function AdminDashboardPage() {
               <CardTitle className="text-xl md:text-2xl font-black text-slate-900 tracking-tighter italic uppercase">Recent Activity</CardTitle>
               <CardDescription className="text-xs font-bold text-slate-400 uppercase tracking-widest mt-1">Live feed of global financial sequences</CardDescription>
             </div>
-            <Button asChild variant="outline" className="h-10 px-6 rounded-xl border-slate-200 font-black gap-2 text-slate-500 hover:border-orange-500 hover:text-orange-600 transition-all uppercase tracking-widest text-[9px]">
+            <Button asChild variant="outline" className="h-10 px-6 rounded-xl border-slate-200 font-black gap-2 text-slate-500 hover:border-blue-500 hover:text-blue-600 transition-all uppercase tracking-widest text-[9px]">
               <Link href="/admin/transactions">
                 View All Transactions <ArrowRight className="h-3 w-3" />
               </Link>
@@ -166,7 +166,7 @@ export default function AdminDashboardPage() {
                         {tx.txType === 'credit' ? <ArrowDownLeft className="h-6 w-6" /> : <ArrowUpRight className="h-6 w-6" />}
                       </div>
                       <div className="space-y-1">
-                        <p className="text-sm font-black text-slate-900 uppercase tracking-widest group-hover:text-orange-600 transition-colors">
+                        <p className="text-sm font-black text-slate-900 uppercase tracking-widest group-hover:text-blue-600 transition-colors">
                           {tx.recipient || tx.userName || "External Ledger"}
                         </p>
                         <div className="flex items-center gap-3">
@@ -208,13 +208,13 @@ export default function AdminDashboardPage() {
         <div className="lg:col-span-4 space-y-6">
           {/* Quick Actions */}
           <Card className="bg-slate-900 border-none shadow-2xl rounded-[2.5rem] overflow-hidden text-white relative">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-600/20 rounded-full blur-3xl"></div>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-600/20 rounded-full blur-3xl"></div>
             <CardHeader className="p-8 pb-0">
               <CardTitle className="text-xl font-black italic tracking-tighter uppercase leading-none">Quick Actions</CardTitle>
             </CardHeader>
             <CardContent className="p-8 pt-6 grid grid-cols-2 gap-4">
               {[
-                { label: "New User", icon: UserPlus, href: "/admin/users/create", accent: "bg-orange-600" },
+                { label: "New User", icon: UserPlus, href: "/admin/users/create", accent: "bg-blue-600" },
                 { label: "Codes", icon: Lock, href: "/admin/transfer-codes", accent: "bg-blue-600" },
                 { label: "Settings", icon: Globe, href: "/admin/settings", accent: "bg-purple-600" },
                 { label: "Analytics", icon: BarChart3, href: "/admin/analytics", accent: "bg-emerald-600" },
@@ -235,7 +235,7 @@ export default function AdminDashboardPage() {
           <Card className="bg-white border border-slate-100 shadow-sm rounded-[2.5rem] overflow-hidden">
             <CardHeader className="p-8 border-b border-slate-50">
               <CardTitle className="text-xl font-black text-slate-900 tracking-tighter italic uppercase leading-none flex items-center gap-3">
-                <Activity className="h-5 w-5 text-orange-600" /> Security Feed
+                <Activity className="h-5 w-5 text-blue-600" /> Security Feed
               </CardTitle>
             </CardHeader>
             <CardContent className="p-8 space-y-6">
@@ -255,7 +255,7 @@ export default function AdminDashboardPage() {
                   </div>
                 </div>
               ))}
-              <Button variant="ghost" className="w-full text-xs font-black uppercase tracking-widest text-slate-400 hover:text-orange-600 transition-all mt-4">
+              <Button variant="ghost" className="w-full text-xs font-black uppercase tracking-widest text-slate-400 hover:text-blue-600 transition-all mt-4">
                 View System Logs
               </Button>
             </CardContent>

@@ -104,7 +104,7 @@ export default function AdminCardsPage() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active': return 'text-emerald-600 bg-emerald-50 border-emerald-100'
-      case 'pending': return 'text-orange-600 bg-orange-50 border-orange-100'
+      case 'pending': return 'text-blue-600 bg-blue-50 border-blue-100'
       case 'rejected': return 'text-red-600 bg-red-50 border-red-100'
       case 'blocked': return 'text-slate-400 bg-slate-100 border-slate-200'
       default: return 'text-slate-400 bg-slate-100 border-slate-200'
@@ -114,7 +114,7 @@ export default function AdminCardsPage() {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#F4F6FA] flex flex-col items-center justify-center gap-4">
-        <Cpu className="w-10 h-10 text-orange-600 animate-spin" />
+        <Cpu className="w-10 h-10 text-blue-600 animate-spin" />
         <p className="text-sm font-black text-slate-400 uppercase tracking-widest">Loading Cards...</p>
       </div>
     )
@@ -127,7 +127,7 @@ export default function AdminCardsPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Debit & Credit <span className="text-orange-600">Cards</span>
+            Debit & Credit <span className="text-blue-600">Cards</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">Manage and monitor all customer bank cards.</p>
         </div>
@@ -138,7 +138,7 @@ export default function AdminCardsPage() {
             <p className="text-sm font-black text-white uppercase tracking-widest">Synchronized</p>
           </div>
           <div className="h-10 w-[1px] bg-white/5"></div>
-          <div className="h-12 w-12 rounded-xl bg-black border border-white/5 flex items-center justify-center text-orange-500 shadow-xl">
+          <div className="h-12 w-12 rounded-xl bg-black border border-white/5 flex items-center justify-center text-blue-500 shadow-xl">
             <RefreshCw className="w-6 h-6 animate-[spin_4s_linear_infinite]" />
           </div>
         </div>
@@ -146,27 +146,27 @@ export default function AdminCardsPage() {
 
       {/* Execution Logic / Filters */}
       <Card className="bg-slate-900/40 border-white/5 shadow-3xl rounded-[3.5rem] p-10 relative z-10 overflow-hidden glass-dark shadow-inner">
-        <div className="absolute top-0 right-0 h-40 w-40 bg-orange-600/5 rounded-full blur-3xl opacity-50"></div>
+        <div className="absolute top-0 right-0 h-40 w-40 bg-blue-600/5 rounded-full blur-3xl opacity-50"></div>
         <div className="flex flex-col md:flex-row gap-8 relative z-10">
           <div className="relative flex-1 group">
-            <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-slate-700 group-hover:text-orange-600 transition-colors" />
+            <Search className="absolute left-6 top-1/2 transform -translate-y-1/2 h-6 w-6 text-slate-700 group-hover:text-blue-600 transition-colors" />
             <Input
               placeholder="Filter by account hash, identity, or sequence..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-16 bg-black/60 border-white/5 rounded-[2rem] h-18 text-white focus:border-orange-600 focus:ring-orange-600/10 transition-all font-black placeholder:text-slate-800 text-lg shadow-inner uppercase tracking-tighter"
+              className="pl-16 bg-black/60 border-white/5 rounded-[2rem] h-18 text-white focus:border-blue-600 focus:ring-blue-600/10 transition-all font-black placeholder:text-slate-800 text-lg shadow-inner uppercase tracking-tighter"
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="h-18 w-full md:w-[280px] bg-black/60 border-white/5 rounded-[2rem] text-white font-black uppercase text-xs tracking-[0.2em] shadow-inner hover:border-orange-600 transition-all px-8">
+            <SelectTrigger className="h-18 w-full md:w-[280px] bg-black/60 border-white/5 rounded-[2rem] text-white font-black uppercase text-xs tracking-[0.2em] shadow-inner hover:border-blue-600 transition-all px-8">
               <div className="flex items-center gap-4">
-                <Layers className="w-4 h-4 text-orange-600" />
+                <Layers className="w-4 h-4 text-blue-600" />
                 <SelectValue placeholder="Protocol State" />
               </div>
             </SelectTrigger>
             <SelectContent className="bg-slate-900 border-white/10 rounded-3xl p-3 shadow-3xl">
               <SelectItem value="all" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-white hover:bg-white/5">Global Registry</SelectItem>
-              <SelectItem value="pending" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-orange-600 hover:bg-orange-600/5">Review Required</SelectItem>
+              <SelectItem value="pending" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-blue-600 hover:bg-blue-600/5">Review Required</SelectItem>
               <SelectItem value="active" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-emerald-500 hover:bg-emerald-600/5">Active Nodes</SelectItem>
               <SelectItem value="rejected" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-red-500 hover:bg-red-600/5">Denied Requests</SelectItem>
               <SelectItem value="blocked" className="rounded-xl font-black uppercase text-[10px] tracking-widest py-4 text-slate-500 hover:bg-white/5">Locked Assets</SelectItem>
@@ -186,9 +186,9 @@ export default function AdminCardsPage() {
                 {filteredCards.length} Tokens Registered in Matrix
               </CardDescription>
             </div>
-            <div className="p-8 bg-black border border-white/5 rounded-[2.5rem] flex flex-col items-end min-w-[240px] shadow-3xl font-black border-l-orange-600/50 border-l-2">
+            <div className="p-8 bg-black border border-white/5 rounded-[2.5rem] flex flex-col items-end min-w-[240px] shadow-3xl font-black border-l-blue-600/50 border-l-2">
               <p className="text-[10px] font-black text-slate-600 uppercase tracking-[0.3em] leading-none mb-3">Authenticated Assets</p>
-              <p className="text-5xl md:text-8xl text-orange-600 tracking-tighter italic leading-none">{cards.filter(c => c.status === 'active').length}</p>
+              <p className="text-5xl md:text-8xl text-blue-600 tracking-tighter italic leading-none">{cards.filter(c => c.status === 'active').length}</p>
             </div>
           </div>
         </CardHeader>
@@ -213,7 +213,7 @@ export default function AdminCardsPage() {
                           {card?.cardHolderName?.[0]}
                         </div>
                         <div className="space-y-2">
-                          <p className="text-lg font-black text-white uppercase tracking-widest group-hover:text-orange-600 transition-colors italic">{card?.cardHolderName}</p>
+                          <p className="text-lg font-black text-white uppercase tracking-widest group-hover:text-blue-600 transition-colors italic">{card?.cardHolderName}</p>
                           <p className="text-[10px] font-black text-slate-600 italic truncate max-w-[160px] uppercase tracking-tighter">{card?.userId?.email}</p>
                         </div>
                       </div>
@@ -238,7 +238,7 @@ export default function AdminCardsPage() {
                       <Badge className={cn(
                         "px-5 py-2.5 rounded-xl border flex w-fit items-center gap-3 text-[9px] font-black uppercase tracking-[0.3em] shadow-3xl transform group-hover:scale-105 transition-all duration-500",
                         card.status === 'active' ? 'text-emerald-500 bg-emerald-500/10 border-emerald-500/20' :
-                          card.status === 'pending' ? 'text-orange-600 bg-orange-600/10 border-orange-600/20' :
+                          card.status === 'pending' ? 'text-blue-600 bg-blue-600/10 border-blue-600/20' :
                             card.status === 'rejected' ? 'text-red-500 bg-red-500/10 border-red-500/20' :
                               'text-slate-500 bg-white/5 border-white/10'
                       )}>
@@ -253,7 +253,7 @@ export default function AdminCardsPage() {
                             <Button
                               size="sm"
                               onClick={() => updateCardStatus(card._id, 'active')}
-                              className="h-12 px-8 rounded-xl bg-orange-600 text-white font-black text-[9px] uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-3xl border-none"
+                              className="h-12 px-8 rounded-xl bg-blue-600 text-white font-black text-[9px] uppercase tracking-widest hover:bg-white hover:text-black transition-all shadow-3xl border-none"
                             >
                               Provision
                             </Button>
@@ -281,7 +281,7 @@ export default function AdminCardsPage() {
                           <Button
                             size="sm"
                             onClick={() => updateCardStatus(card._id, 'active')}
-                            className="h-12 px-8 rounded-xl bg-slate-900 border border-white/5 text-white font-black text-[9px] uppercase tracking-widest hover:bg-orange-600 hover:border-none transition-all shadow-3xl"
+                            className="h-12 px-8 rounded-xl bg-slate-900 border border-white/5 text-white font-black text-[9px] uppercase tracking-widest hover:bg-blue-600 hover:border-none transition-all shadow-3xl"
                           >
                             Re-Activate
                           </Button>
@@ -295,7 +295,7 @@ export default function AdminCardsPage() {
 
             {filteredCards.length === 0 && (
               <div className="flex flex-col items-center justify-center py-48 gap-8 grayscale opacity-20 animate-pulse">
-                <CreditCard className="h-28 w-28 text-orange-600" />
+                <CreditCard className="h-28 w-28 text-blue-600" />
                 <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white">No Asset Sequences Found</p>
               </div>
             )}

@@ -107,7 +107,7 @@ export default function AdminTransferCodesPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-            Transfer <span className="text-orange-600">Codes</span>
+            Transfer <span className="text-blue-600">Codes</span>
           </h1>
           <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
             Manage global verification codes and user transfer permissions
@@ -124,7 +124,7 @@ export default function AdminTransferCodesPage() {
         <Card className="xl:col-span-8 bg-white border border-slate-100 shadow-sm rounded-2xl overflow-hidden">
           <CardHeader className="p-6 border-b border-slate-100 flex flex-row items-center justify-between space-y-0">
             <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600">
+              <div className="h-10 w-10 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600">
                 <Lock className="w-5 h-5 font-black" />
               </div>
               <div>
@@ -153,7 +153,7 @@ export default function AdminTransferCodesPage() {
                 <CardContent className="p-6 space-y-8">
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {[
-                      { label: "Verification Code (COT)", value: cot, set: setCot, icon: ShieldCheck, color: "text-orange-600", bg: "bg-orange-50" },
+                      { label: "Verification Code (COT)", value: cot, set: setCot, icon: ShieldCheck, color: "text-blue-600", bg: "bg-blue-50" },
                       { label: "Institutional Code (IMF)", value: imf, set: setImf, icon: Globe, color: "text-blue-600", bg: "bg-blue-50" },
                       { label: "Auth Code (ESI)", value: esi, set: setEsi, icon: Key, color: "text-purple-600", bg: "bg-purple-50" },
                       { label: "System Matrix (DCO)", value: dco, set: setDco, icon: RefreshCw, color: "text-emerald-600", bg: "bg-emerald-50" },
@@ -168,14 +168,14 @@ export default function AdminTransferCodesPage() {
                           <Input
                             value={row.value}
                             onChange={(e) => row.set(e.target.value)}
-                            className="h-12 bg-slate-50 border-slate-100 rounded-xl font-mono text-lg font-black text-slate-900 px-4 focus:border-orange-500 transition-all"
+                            className="h-12 bg-slate-50 border-slate-100 rounded-xl font-mono text-lg font-black text-slate-900 px-4 focus:border-blue-500 transition-all"
                           />
                           <Button
                             type="button"
                             variant="outline"
                             size="icon"
                             onClick={() => row.set(genCode())}
-                            className="h-12 w-12 rounded-xl border-slate-200 hover:text-orange-600 hover:border-orange-500 transition-all"
+                            className="h-12 w-12 rounded-xl border-slate-200 hover:text-blue-600 hover:border-blue-500 transition-all"
                           >
                             <RefreshCw className="h-4 w-4" />
                           </Button>
@@ -188,7 +188,7 @@ export default function AdminTransferCodesPage() {
                     <Button
                       onClick={save}
                       disabled={saving}
-                      className="w-full bg-slate-900 hover:bg-orange-600 text-white font-black h-14 rounded-2xl shadow-lg transition-all uppercase tracking-widest text-xs gap-3"
+                      className="w-full bg-slate-900 hover:bg-blue-600 text-white font-black h-14 rounded-2xl shadow-lg transition-all uppercase tracking-widest text-xs gap-3"
                     >
                       {saving ? (
                         <RefreshCw className="w-5 h-5 animate-spin" />
@@ -234,7 +234,7 @@ export default function AdminTransferCodesPage() {
               {filteredUsers?.map((user: any) => (
                 <div
                   key={user._id}
-                  className="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl hover:border-orange-200 hover:bg-orange-50/30 transition-all group"
+                  className="flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl hover:border-blue-200 hover:bg-blue-50/30 transition-all group"
                 >
                   <div className="flex items-center gap-4">
                     <div className={cn(

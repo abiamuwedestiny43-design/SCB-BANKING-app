@@ -152,13 +152,13 @@ export default async function AdminTransactionsPage({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-              All <span className="text-orange-600">Transactions</span>
+              All <span className="text-blue-600">Transactions</span>
             </h1>
             <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
               Complete history of all bank transfers and payments.
             </p>
           </div>
-          <Button asChild variant="outline" className="h-12 px-6 rounded-2xl border-slate-200 font-black gap-2 text-slate-700 hover:border-orange-500 hover:text-orange-600 transition-all uppercase tracking-widest text-xs">
+          <Button asChild variant="outline" className="h-12 px-6 rounded-2xl border-slate-200 font-black gap-2 text-slate-700 hover:border-blue-500 hover:text-blue-600 transition-all uppercase tracking-widest text-xs">
             <Link href="/admin">
               <ChevronLeft className="h-4 w-4" /> Admin Home
             </Link>
@@ -206,7 +206,7 @@ export default async function AdminTransactionsPage({
             <h1 className="text-2xl font-black text-slate-900 tracking-tighter italic">Something Went Wrong</h1>
             <p className="text-slate-400 font-bold text-sm">We couldn&apos;t load the transaction data. Please try again.</p>
           </div>
-          <Button asChild className="w-full bg-slate-900 hover:bg-orange-600 text-white font-black h-12 rounded-2xl transition-all uppercase tracking-widest text-xs">
+          <Button asChild className="w-full bg-slate-900 hover:bg-blue-600 text-white font-black h-12 rounded-2xl transition-all uppercase tracking-widest text-xs">
             <Link href="/admin/transactions">Reload Page</Link>
           </Button>
         </div>

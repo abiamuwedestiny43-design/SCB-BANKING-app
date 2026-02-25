@@ -51,7 +51,7 @@ export default async function AnalyticsPage() {
             {/* Page Header */}
             <div className="space-y-1">
                 <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter italic">
-                    Bank <span className="text-orange-600">Analytics</span>
+                    Bank <span className="text-blue-600">Analytics</span>
                 </h1>
                 <p className="text-sm md:text-base text-slate-400 font-bold uppercase tracking-widest opacity-60">
                     Overview of all transactions, customers, and bank performance.
@@ -61,7 +61,7 @@ export default async function AnalyticsPage() {
             {/* Summary Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
                 {[
-                    { label: "Total Customers", value: data.totalUsers, change: "+12.4%", icon: Users, accent: "text-orange-600", border: "border-orange-200", iconBg: "bg-orange-50" },
+                    { label: "Total Customers", value: data.totalUsers, change: "+12.4%", icon: Users, accent: "text-blue-600", border: "border-blue-200", iconBg: "bg-blue-50" },
                     { label: "Total Transfers", value: data.totalTransfers, change: "+5.2%", icon: Activity, accent: "text-blue-600", border: "border-blue-200", iconBg: "bg-blue-50" },
                     { label: "Total Volume", value: `$${data.volume.toLocaleString()}`, change: "+8.9%", icon: DollarSign, accent: "text-emerald-600", border: "border-emerald-200", iconBg: "bg-emerald-50" },
                 ].map((stat, i) => (
@@ -83,7 +83,7 @@ export default async function AnalyticsPage() {
             {/* Charts Section */}
             <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
                 <h2 className="text-xl md:text-3xl font-black text-slate-900 tracking-tighter italic mb-6">
-                    Transaction <span className="text-orange-600">Charts</span>
+                    Transaction <span className="text-blue-600">Charts</span>
                 </h2>
                 <AnalyticsCharts data={data} />
             </div>

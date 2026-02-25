@@ -82,7 +82,7 @@ export default function UserActions({ userId }: UserActionsProps) {
         alert(j?.message || "Transaction failed.")
       }
     } catch (err) {
-      console.error("[DANAMON BANK] admin tx error:", err)
+      console.error("[SCB BANKING] admin tx error:", err)
       alert("System error during transaction.")
     } finally {
       setIsLoading(false)
@@ -167,7 +167,7 @@ export default function UserActions({ userId }: UserActionsProps) {
           variant="outline"
           ref={(node) => setActiveBtn(node)}
           onClick={toggleMenu}
-          className="h-9 px-4 rounded-xl bg-white border border-slate-200 hover:border-orange-500 hover:text-orange-600 text-slate-700 shadow-sm transition-all gap-2 font-black uppercase tracking-widest text-xs relative z-[40]"
+          className="h-9 px-4 rounded-xl bg-white border border-slate-200 hover:border-blue-500 hover:text-blue-600 text-slate-700 shadow-sm transition-all gap-2 font-black uppercase tracking-widest text-xs relative z-[40]"
         >
           <Cpu className="h-3.5 w-3.5" /> Actions
         </Button>
@@ -188,9 +188,9 @@ export default function UserActions({ userId }: UserActionsProps) {
             >
               <button
                 onClick={() => handleAction("view")}
-                className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 hover:text-orange-600 hover:bg-orange-50 transition-all text-left group"
+                className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 hover:text-blue-600 hover:bg-blue-50 transition-all text-left group"
               >
-                <div className="h-7 w-7 rounded-lg bg-orange-50 flex items-center justify-center text-orange-500 group-hover:bg-orange-600 group-hover:text-white transition-all flex-shrink-0">
+                <div className="h-7 w-7 rounded-lg bg-blue-50 flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all flex-shrink-0">
                   <Edit className="h-3.5 w-3.5" />
                 </div>
                 <span className="text-xs font-black uppercase tracking-widest">Edit Customer</span>
@@ -246,12 +246,12 @@ export default function UserActions({ userId }: UserActionsProps) {
 
       <Dialog open={txOpen} onOpenChange={setTxOpen}>
         <DialogContent className="sm:max-w-md bg-white border-slate-200 text-slate-900 rounded-2xl overflow-hidden p-0 shadow-xl">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-orange-600/10 rounded-full blur-[80px] pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-48 h-48 bg-blue-600/10 rounded-full blur-[80px] pointer-events-none"></div>
 
           <div className="p-8 space-y-6">
             <DialogHeader>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 text-slate-500 text-xs font-black uppercase tracking-widest mb-4">
-                <Zap className="w-3.5 h-3.5 text-orange-500" /> Admin Transaction
+                <Zap className="w-3.5 h-3.5 text-blue-500" /> Admin Transaction
               </div>
               <DialogTitle className="text-2xl font-black tracking-tighter flex items-center gap-3 text-slate-900">
                 {txType === "credit" ? (
@@ -295,21 +295,21 @@ export default function UserActions({ userId }: UserActionsProps) {
                       value={txAmount}
                       onChange={(e) => setTxAmount(e.target.value)}
                       placeholder="0.00"
-                      className="bg-slate-900 border-white/5 rounded-2xl h-16 text-3xl font-black text-white focus:border-orange-500 focus:ring-orange-500/10 transition-all pl-12 shadow-inner group-hover:bg-slate-900 group-hover:border-white/10"
+                      className="bg-slate-900 border-white/5 rounded-2xl h-16 text-3xl font-black text-white focus:border-blue-500 focus:ring-blue-500/10 transition-all pl-12 shadow-inner group-hover:bg-slate-900 group-hover:border-white/10"
                     />
-                    <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-700 group-focus-within:text-orange-600 transition-colors" />
+                    <DollarSign className="absolute left-4 top-1/2 -translate-y-1/2 h-6 w-6 text-slate-700 group-focus-within:text-blue-600 transition-colors" />
                   </div>
                 </div>
 
                 <div className="space-y-3">
                   <Label className="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Currency</Label>
                   <Select value={txCurrency} onValueChange={setTxCurrency}>
-                    <SelectTrigger className="bg-slate-900 border-white/5 rounded-2xl h-14 text-white font-black uppercase text-[10px] tracking-widest focus:ring-orange-500/10">
+                    <SelectTrigger className="bg-slate-900 border-white/5 rounded-2xl h-14 text-white font-black uppercase text-[10px] tracking-widest focus:ring-blue-500/10">
                       <SelectValue placeholder="Select currency" />
                     </SelectTrigger>
                     <SelectContent className="bg-slate-950 border-white/10 text-white rounded-2xl">
                       {["USD", "EUR", "GBP", "JPY", "INR", "CHF", "CAD", "AUD", "SGD"].map(c => (
-                        <SelectItem key={c} value={c} className="font-black py-3 hover:bg-orange-600 hover:text-white transition-colors">{c} — BANKING</SelectItem>
+                        <SelectItem key={c} value={c} className="font-black py-3 hover:bg-blue-600 hover:text-white transition-colors">{c} — BANKING</SelectItem>
                       ))}
                     </SelectContent>
                   </Select>
@@ -321,7 +321,7 @@ export default function UserActions({ userId }: UserActionsProps) {
                     value={txDesc}
                     onChange={(e) => setTxDesc(e.target.value)}
                     placeholder={`System ${txType === 'credit' ? 'Credit' : 'Debit'} Transaction`}
-                    className="bg-slate-900 border-white/5 rounded-2xl h-14 text-white font-bold italic placeholder:text-slate-800 focus:border-orange-500 shadow-inner"
+                    className="bg-slate-900 border-white/5 rounded-2xl h-14 text-white font-bold italic placeholder:text-slate-800 focus:border-blue-500 shadow-inner"
                   />
                 </div>
 
@@ -349,12 +349,12 @@ export default function UserActions({ userId }: UserActionsProps) {
           </div>
 
           {!txSuccess && (
-            <div className="bg-orange-50 p-4 flex items-start gap-3 border-t border-orange-100">
-              <div className="h-8 w-8 min-w-[32px] rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+            <div className="bg-blue-50 p-4 flex items-start gap-3 border-t border-blue-100">
+              <div className="h-8 w-8 min-w-[32px] rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
                 <ShieldAlert className="w-4 h-4" />
               </div>
               <p className="text-xs font-bold text-slate-500 leading-relaxed mt-0.5">
-                <span className="text-orange-600 font-black">Admin Warning:</span> This will directly modify the account balance, bypassing standard verification.
+                <span className="text-blue-600 font-black">Admin Warning:</span> This will directly modify the account balance, bypassing standard verification.
               </p>
             </div>
           )}

@@ -14,10 +14,10 @@ const AboutPage: React.FC = () => {
         <div className="absolute inset-0 bg-black/50"></div>
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-4xl font-bold mb-6">
-            About Danamon Bank
+            About SCB BANKING
           </h1>
           <p className="text-base md:text-lg leading-relaxed">
-            For over five decades, Danamon Bank has been more than just a financial
+            For over five decades, SCB BANKING has been more than just a financial
             institution — we have been a trusted partner in helping individuals,
             families, and businesses grow and secure their futures. Our story
             began with a simple vision: to make banking accessible, transparent,
@@ -25,13 +25,13 @@ const AboutPage: React.FC = () => {
             us, blending tradition with modern innovation.
             <br />
             <br />
-            At Danamon Bank, we believe that finance is not only about numbers — it’s
+            At SCB BANKING, we believe that finance is not only about numbers — it’s
             about people. That’s why we focus on building genuine relationships
             with our customers, offering personalized solutions designed to
             meet their unique needs. Whether it’s securing your first home,
             planning for retirement, or scaling a business, our team is here to
             walk with you every step of the way. With a foundation built on
-            trust, innovation, and sustainability, Danamon Bank is committed to
+            trust, innovation, and sustainability, SCB BANKING is committed to
             creating opportunities, driving economic growth, and leaving a
             positive mark on every community we serve.
           </p>
@@ -126,8 +126,8 @@ const AboutPage: React.FC = () => {
                 className="text-center animate-fade-in-up"
                 style={{ animationDelay: `${index * 150}ms` }}
               >
-                <div className="inline-flex items-center justify-center w-16 h-16 bg-orange-100 rounded-full mb-6">
-                  <value.icon className="w-8 h-8 text-orange-600" />
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-100 rounded-full mb-6">
+                  <value.icon className="w-8 h-8 text-blue-600" />
                 </div>
                 <h3 className="text-xl font-semibold text-slate-900 mb-4">
                   {value.title}
@@ -140,7 +140,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* Stats */}
-      <section className="py-20 bg-orange-600 text-white">
+      <section className="py-20 bg-blue-600 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -153,7 +153,7 @@ const AboutPage: React.FC = () => {
                 <div className="text-3xl md:text-4xl font-bold mb-2">
                   {stat.number}
                 </div>
-                <div className="text-orange-100">{stat.label}</div>
+                <div className="text-blue-100">{stat.label}</div>
               </div>
             ))}
           </div>

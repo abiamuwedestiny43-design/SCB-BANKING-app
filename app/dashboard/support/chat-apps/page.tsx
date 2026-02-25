@@ -22,7 +22,7 @@ const chatApps = [
         category: "AI Powered",
         status: "Recommended",
         features: ["24/7 Availability", "Secure Authentication"],
-        color: "orange"
+        color: "blue"
     },
     {
         name: "tawk.to",
@@ -50,7 +50,7 @@ const chatApps = [
         description: "Comprehensive helpdesk including live chat and email ticketing.",
         category: "Helpdesk",
         features: ["Email Ticketing", "Knowledge Base"],
-        color: "orange"
+        color: "blue"
     }
 ]
 
@@ -75,26 +75,26 @@ export default function ChatAppsPage() {
                 {/* Hero Card */}
                 <motion.div {...fadeIn}>
                     <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                        <div className="bg-orange-600 p-6 text-white relative overflow-hidden">
+                        <div className="bg-blue-600 p-6 text-white relative overflow-hidden">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-10 -mt-10 blur-2xl" />
                             <div className="relative z-10 space-y-2">
                                 <h2 className="text-lg font-bold">How can we help?</h2>
-                                <p className="text-xs text-orange-100 max-w-md">Our support team is available through various secure channels to assist you with your banking needs.</p>
+                                <p className="text-xs text-blue-100 max-w-md">Our support team is available through various secure channels to assist you with your banking needs.</p>
                             </div>
                         </div>
-                        <div className="p-4 bg-orange-50/50 flex items-center gap-4">
+                        <div className="p-4 bg-blue-50/50 flex items-center gap-4">
                             <div className="flex items-center gap-2">
-                                <div className="h-6 w-6 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+                                <div className="h-6 w-6 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
                                     <Shield className="h-3.5 w-3.5" />
                                 </div>
-                                <span className="text-[10px] font-semibold text-orange-800 uppercase tracking-wider">Secure Support</span>
+                                <span className="text-[10px] font-semibold text-blue-800 uppercase tracking-wider">Secure Support</span>
                             </div>
-                            <div className="h-4 w-px bg-orange-200" />
+                            <div className="h-4 w-px bg-blue-200" />
                             <div className="flex items-center gap-2">
-                                <div className="h-6 w-6 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600">
+                                <div className="h-6 w-6 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600">
                                     <Zap className="h-3.5 w-3.5" />
                                 </div>
-                                <span className="text-[10px] font-semibold text-orange-800 uppercase tracking-wider">Fast Response</span>
+                                <span className="text-[10px] font-semibold text-blue-800 uppercase tracking-wider">Fast Response</span>
                             </div>
                         </div>
                     </div>
@@ -104,20 +104,20 @@ export default function ChatAppsPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {chatApps.map((app, i) => (
                         <motion.div key={i} {...fadeIn} transition={{ delay: 0.1 * i }}>
-                            <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 hover:border-orange-200 transition-all group h-full flex flex-col">
+                            <div className="bg-white rounded-xl shadow-sm border border-slate-100 p-4 hover:border-blue-200 transition-all group h-full flex flex-col">
                                 <div className="flex justify-between items-start mb-3">
-                                    <div className="h-9 w-9 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
+                                    <div className="h-9 w-9 rounded-lg bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-blue-50 group-hover:text-blue-500 transition-colors">
                                         <MessageCircle className="h-5 w-5" />
                                     </div>
                                     {app.status && (
-                                        <Badge className="bg-orange-50 text-orange-600 hover:bg-orange-100 border-none px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">
+                                        <Badge className="bg-blue-50 text-blue-600 hover:bg-blue-100 border-none px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider">
                                             {app.status}
                                         </Badge>
                                     )}
                                 </div>
 
                                 <div className="mb-3">
-                                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-orange-600 transition-colors">{app.name}</h3>
+                                    <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{app.name}</h3>
                                     <p className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">{app.category}</p>
                                 </div>
 
@@ -126,13 +126,13 @@ export default function ChatAppsPage() {
                                 <div className="space-y-1.5 mb-4">
                                     {app.features.map((feature, idx) => (
                                         <div key={idx} className="flex items-center gap-2 text-[10px] font-medium text-slate-400">
-                                            <div className="h-1 w-1 rounded-full bg-orange-400" />
+                                            <div className="h-1 w-1 rounded-full bg-blue-400" />
                                             {feature}
                                         </div>
                                     ))}
                                 </div>
 
-                                <Button size="sm" className="w-full bg-slate-900 hover:bg-orange-600 text-white rounded-lg font-semibold text-xs h-9 transition-all">
+                                <Button size="sm" className="w-full bg-slate-900 hover:bg-blue-600 text-white rounded-lg font-semibold text-xs h-9 transition-all">
                                     Launch Channel <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
                                 </Button>
                             </div>
@@ -148,11 +148,11 @@ export default function ChatAppsPage() {
                         </div>
                         <div className="relative z-10 flex flex-col md:flex-row items-center gap-6">
                             <div className="h-12 w-12 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
-                                <Shield className="h-6 w-6 text-orange-500" />
+                                <Shield className="h-6 w-6 text-blue-500" />
                             </div>
                             <div className="space-y-1">
                                 <h4 className="text-sm font-bold uppercase tracking-wider">Security Advisory</h4>
-                                <p className="text-xs text-slate-400 max-w-xl">Never share your password, OTP, or PIN on any support channel. Official Danamon Bank staff will never ask for these details.</p>
+                                <p className="text-xs text-slate-400 max-w-xl">Never share your password, OTP, or PIN on any support channel. Official SCB BANKING staff will never ask for these details.</p>
                             </div>
                             <Button variant="outline" size="sm" className="md:ml-auto bg-transparent border-white/20 text-white hover:bg-white/10 rounded-lg text-xs h-9 px-4">
                                 View Security Tips
@@ -165,7 +165,7 @@ export default function ChatAppsPage() {
                     <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest flex items-center justify-center gap-2">
                         <HelpCircle className="h-3.5 w-3.5" />
                         Need immediate assistance?
-                        <Link href="/dashboard/support" className="text-orange-600 hover:underline">Contact Support</Link>
+                        <Link href="/dashboard/support" className="text-blue-600 hover:underline">Contact Support</Link>
                     </p>
                 </div>
             </div>

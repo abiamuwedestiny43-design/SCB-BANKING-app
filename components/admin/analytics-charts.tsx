@@ -16,10 +16,10 @@ export default function AnalyticsCharts({ data }: { data: AnalyticsData }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Transaction Volume Chart */}
             <Card className="lg:col-span-12 bg-white border-slate-100 shadow-2xl rounded-[4rem] p-12 overflow-hidden relative group glass">
-                <div className="absolute top-0 right-0 h-64 w-64 bg-orange-500/[0.03] rounded-full blur-[100px] -mr-32 -mt-32 group-hover:scale-110 transition-transform duration-700"></div>
+                <div className="absolute top-0 right-0 h-64 w-64 bg-blue-500/[0.03] rounded-full blur-[100px] -mr-32 -mt-32 group-hover:scale-110 transition-transform duration-700"></div>
                 <CardHeader className="flex flex-row items-center justify-between pb-12 p-0 border-b border-slate-50 mb-12">
                     <div>
-                        <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.5em] text-orange-600 mb-3">
+                        <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.5em] text-blue-600 mb-3">
                             <Activity className="w-4 h-4" /> Global Flux
                         </div>
                         <CardTitle className="text-3xl font-black text-slate-900 tracking-tighter uppercase italic">Transaction Volume Matrix</CardTitle>
@@ -68,8 +68,8 @@ export default function AnalyticsCharts({ data }: { data: AnalyticsData }) {
                                                         ${payload[0].value?.toLocaleString()}
                                                     </p>
                                                     <div className="mt-3 flex items-center gap-2">
-                                                        <div className="h-1.5 w-1.5 bg-orange-500 rounded-full animate-pulse"></div>
-                                                        <span className="text-[9px] font-black text-orange-500 uppercase tracking-widest">Verified Sequence</span>
+                                                        <div className="h-1.5 w-1.5 bg-blue-500 rounded-full animate-pulse"></div>
+                                                        <span className="text-[9px] font-black text-blue-500 uppercase tracking-widest">Verified Sequence</span>
                                                     </div>
                                                 </div>
                                             )
